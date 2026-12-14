@@ -98,6 +98,20 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .models-note{margin-top:22px;color:var(--sand);font-size:.92rem;font-weight:300}
 .models-note strong{color:var(--ivory);font-family:var(--serif);font-style:italic;font-size:1.15rem;font-weight:500}
 @media(max-width:640px){.models{grid-template-columns:1fr}}
+
+/* vídeos models */
+.models-videos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,36px);margin-top:clamp(28px,4vw,44px)}
+.mvideo{background:var(--espresso);border:1px solid rgba(199,161,134,.22)}
+.mvideo video{display:block;width:100%;aspect-ratio:9/16;max-height:640px;object-fit:cover;background:#000}
+.mvideo figcaption{padding:18px 22px;display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.mvideo .vt{font-family:var(--serif);font-size:1.35rem;letter-spacing:.08em}
+.mvideo .vd{font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne);white-space:nowrap}
+@media(max-width:640px){.models-videos{grid-template-columns:1fr}.mvideo video{max-height:78svh}}
+/* firma real solutions fondo cierre */
+.cierre{position:relative}
+.cierre .firma-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;pointer-events:none}
+.cierre::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--obsidian),rgba(15,11,10,.55) 45%,var(--obsidian));pointer-events:none}
+.cierre .wrap{position:relative;z-index:2}
 /* a quién */
 .quien{background:var(--warm);color:var(--obsidian)}
 .quien .chapter-head{border-top-color:var(--line-dark)}
@@ -295,6 +309,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--champagne)}
           <figcaption><div><div class="name">GIOVANNI</div><div class="role">Advertising · Lifestyle · Editorial</div></div><span class="idx">02</span></figcaption>
         </figure>
       </div>
+      
+      <div class="models-videos">
+        <figure class="mvideo reveal">
+          <video controls preload="metadata" playsinline poster="assets/claudia-mediterraneo-poster.jpg" aria-label="Claudia, talento virtual de Ítaca Models, anuncio Mediterráneo">
+            <source src="assets/claudia-mediterraneo.mp4" type="video/mp4">
+          </video>
+          <figcaption><span class="vt">CLAUDIA · MEDITERRÁNEO</span><span class="vd">Ítaca Models</span></figcaption>
+        </figure>
+        <figure class="mvideo reveal d1">
+          <video controls preload="metadata" playsinline poster="assets/giovanni-man-itaca-poster.jpg" aria-label="Giovanni, talento virtual de Ítaca Models, en un lobby de mármol">
+            <source src="assets/giovanni-man-itaca.mp4" type="video/mp4">
+          </video>
+          <figcaption><span class="vt">GIOVANNI · MAN ÍTACA</span><span class="vd">Ítaca Models</span></figcaption>
+        </figure>
+      </div>
       <p class="models-note reveal"><strong>«Las personas quieren ser únicas. Las marcas también.»</strong> — Claudia y Giovanni, talento virtual de Ítaca Models.</p>
     </div>
   </section>
@@ -409,6 +438,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--champagne)}
 
   <!-- CIERRE -->
   <div class="cierre" id="contacto">
+    <video class="firma-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="assets/real-solutions.mp4" type="video/mp4"></video>
     <div class="wrap">
       <div class="mark reveal">´</div>
       <h2 class="reveal">¿Qué necesita resolver<br><em>tu negocio?</em></h2>
@@ -438,7 +468,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--champagne)}
   var intro=document.getElementById('intro');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function closeIntro(){intro.classList.add('done');}
-  if(reduced){closeIntro();}
+  if(reduced){closeIntro();var fb=document.querySelector('.firma-bg');if(fb){fb.removeAttribute('autoplay');fb.pause();}}
   else{setTimeout(closeIntro,1750);intro.addEventListener('click',closeIntro);}
   var bar=document.getElementById('progress');
   function onScroll(){
