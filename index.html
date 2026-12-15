@@ -31,6 +31,18 @@ body{
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 
+/* ---------- Intro Ítaca ---------- */
+#intro{
+  position:fixed;inset:0;z-index:100;background:var(--obsidian);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:opacity .6s ease;
+}
+#intro video{
+  width:100%;height:100%;object-fit:contain;background:var(--obsidian);
+}
+#intro.sale{opacity:0;pointer-events:none}
+body.con-intro{overflow:hidden}
+
 /* ---------- Cabecera mínima ---------- */
 header{
   position:fixed;inset:0 0 auto 0;z-index:50;
@@ -210,7 +222,13 @@ footer{
 }
 </style>
 </head>
-<body>
+<body class="con-intro">
+
+<!-- Intro · el acento forma Ítaca -->
+<div id="intro" role="button" aria-label="Saltar introducción">
+  <video id="video-intro" src="assets/intro-itaca.mp4"
+         autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+</div>
 
 <header>
   <a class="logo" href="#inicio" aria-label="Ítaca IA Solutions">ÍTACA<small>IA SOLUTIONS</small></a>
@@ -339,6 +357,29 @@ footer{
 (function () {
   "use strict";
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Intro: se desvanece sola, se salta con un toque y nunca bloquea */
+  var intro = document.getElementById("intro");
+  var videoIntro = document.getElementById("video-intro");
+  var introHecha = false;
+  function cerrarIntro() {
+    if (introHecha || !intro) { return; }
+    introHecha = true;
+    document.body.classList.remove("con-intro");
+    intro.classList.add("sale");
+    window.setTimeout(function () { intro.remove(); }, reducido ? 0 : 650);
+  }
+  if (reducido) {
+    cerrarIntro();
+  } else if (intro && videoIntro) {
+    videoIntro.addEventListener("ended", cerrarIntro);
+    videoIntro.addEventListener("error", cerrarIntro);
+    intro.addEventListener("click", cerrarIntro);
+    window.setTimeout(cerrarIntro, 3500);
+    videoIntro.play().catch(cerrarIntro);
+  } else {
+    cerrarIntro();
+  }
   var videos = Array.prototype.slice.call(document.querySelectorAll("video.bg"));
 
   if (reducido) {
