@@ -13,221 +13,142 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --obsidian:#0F0B0A;
-  --ivory:#F1EBE2;
-  --champagne:#C7A186;
-  --pad:24px;
-}
+:root{--obsidian:#0F0B0A;--ivory:#F1EBE2;--champagne:#C7A186;--pad:24px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  font-family:"Manrope",system-ui,sans-serif;
-  background:var(--obsidian);
-  color:var(--ivory);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
+body{font-family:"Manrope",system-ui,sans-serif;background:var(--obsidian);color:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 
-/* ---------- Intro Ítaca ---------- */
-#intro{
-  position:fixed;inset:0;z-index:100;background:var(--obsidian);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:opacity .6s ease;
-}
-#intro video{
-  width:100%;height:100%;object-fit:contain;background:var(--obsidian);
-}
+/* Intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--obsidian);cursor:pointer;transition:opacity .6s ease}
+#intro video{width:100%;height:100%;object-fit:contain;background:var(--obsidian)}
 #intro.sale{opacity:0;pointer-events:none}
-body.con-intro{overflow:hidden}
+#entrar{position:absolute;left:50%;bottom:calc(44px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  font-size:14px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne);
+  border:1px solid var(--champagne);border-radius:999px;padding:18px 44px 18px 48px;
+  background:rgba(15,11,10,.55);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s ease}
+#entrar.visible{opacity:1;pointer-events:auto;transform:translate(-50%,0);animation:respira 2.4s ease-in-out infinite}
+#intro{cursor:default}
+.replay[hidden],#descubrir-giovanni[hidden]{display:none}
+@keyframes respira{0%,100%{opacity:.75}50%{opacity:1}}
+body.con-intro,body.con-rama{overflow:hidden}
 
-/* ---------- Cabecera mínima ---------- */
-header{
-  position:fixed;inset:0 0 auto 0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:16px var(--pad);
-  mix-blend-mode:difference;color:var(--ivory);
-}
-.logo{
-  font-family:"Bodoni Moda",serif;font-size:19px;font-weight:500;
-  letter-spacing:.34em;line-height:1;white-space:nowrap;
-}
-.logo small{
-  display:block;margin-top:5px;
-  font-family:"Manrope",sans-serif;font-size:8.5px;font-weight:600;
-  letter-spacing:.42em;
-}
-.wa-top{
-  flex:none;white-space:nowrap;
-  font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  border:1px solid currentColor;border-radius:999px;
-  padding:9px 16px;
-}
+/* Cabecera */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad);mix-blend-mode:difference;color:var(--ivory)}
+.logo{font-family:"Bodoni Moda",serif;font-size:19px;font-weight:500;letter-spacing:.34em;line-height:1;white-space:nowrap}
+.logo small{display:block;margin-top:5px;font-family:"Manrope",sans-serif;font-size:8.5px;font-weight:600;letter-spacing:.42em}
+.wa-top{flex:none;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:9px 16px}
 
-/* ---------- Pantallas de vídeo ---------- */
-.screen{
-  position:relative;min-height:100svh;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  overflow:hidden;
-}
-.screen video.bg{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center 28%;
-}
-.screen::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
+/* Botón global de sonido */
+#sonido{position:fixed;right:var(--pad);bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;
+  display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ivory);background:rgba(15,11,10,.55);border:1px solid rgba(241,235,226,.55);border-radius:999px;
+  padding:13px 20px;backdrop-filter:blur(8px)}
+#sonido .dot{width:7px;height:7px;border-radius:50%;background:rgba(241,235,226,.4);flex:none}
+#sonido.activo .dot{background:var(--champagne)}
+#sonido.invita{animation:respira 1.8s ease-in-out infinite;border-color:var(--champagne)}
+
+/* Pantallas de vídeo */
+.screen{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.screen video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top,rgba(15,11,10,.82) 0%,rgba(15,11,10,.25) 42%,rgba(15,11,10,0) 62%),
-             linear-gradient(to bottom,rgba(15,11,10,.38) 0%,rgba(15,11,10,0) 22%);
-}
-.screen .content{
-  position:relative;z-index:2;
-  padding:0 var(--pad) calc(40px + env(safe-area-inset-bottom));
-  max-width:720px;
-}
-.eyebrow{
-  font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;
-  color:var(--champagne);margin-bottom:16px;
-}
-h1,h2.frases{
-  font-family:"Bodoni Moda",serif;font-weight:500;
-  font-size:clamp(38px,10.5vw,72px);line-height:1.06;letter-spacing:.01em;
-  max-width:11ch;text-wrap:balance;
-}
+             linear-gradient(to bottom,rgba(15,11,10,.38) 0%,rgba(15,11,10,0) 22%)}
+.screen .content{position:relative;z-index:2;padding:0 var(--pad) calc(96px + env(safe-area-inset-bottom));max-width:720px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--champagne);margin-bottom:16px}
+h1,h2.frases{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(38px,10.5vw,72px);line-height:1.06;max-width:11ch;text-wrap:balance}
 h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{
-  display:inline-flex;align-items:center;gap:9px;
-  font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  border-radius:999px;padding:15px 24px;white-space:nowrap;
-  transition:transform .25s ease,background .25s ease,color .25s ease;
-}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:15px 24px;white-space:nowrap;transition:transform .25s ease}
 .btn:active{transform:scale(.97)}
-.btn-solid{background:var(--ivory);color:var(--obsidian)}
 .btn-ghost{border:1px solid rgba(241,235,226,.65);color:var(--ivory)}
-.btn .dot{width:7px;height:7px;border-radius:50%;background:var(--champagne);flex:none}
 
-/* ---------- Las cuatro líneas ---------- */
-.lineas{
-  background:var(--ivory);color:var(--obsidian);
-  padding:96px var(--pad) 80px;
-}
+/* Líneas */
+.lineas{background:var(--ivory);color:var(--obsidian);padding:96px var(--pad) 80px}
 .lineas .wrap,.metodo .wrap{max-width:760px;margin:0 auto}
-.kicker{
-  font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;
-  color:#9a7a5c;margin-bottom:14px;
-}
-.lineas h2,.metodo h2{
-  font-family:"Bodoni Moda",serif;font-weight:500;
-  font-size:clamp(32px,8vw,52px);line-height:1.1;margin-bottom:44px;
-}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:#9a7a5c;margin-bottom:14px}
+.lineas h2,.metodo h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(32px,8vw,52px);line-height:1.1;margin-bottom:44px}
 .linea{border-top:1px solid rgba(15,11,10,.16)}
 .linea:last-child{border-bottom:1px solid rgba(15,11,10,.16)}
-.linea > button{
-  width:100%;text-align:left;color:var(--obsidian);
-  display:flex;align-items:baseline;justify-content:space-between;gap:18px;
-  padding:26px 2px;
-}
-.linea .nombre{
-  font-family:"Bodoni Moda",serif;font-size:clamp(25px,6.4vw,36px);
-  font-weight:500;line-height:1.12;
-}
+.linea>button{width:100%;text-align:left;color:var(--obsidian);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:28px 2px}
+.linea .nombre{font-family:"Bodoni Moda",serif;font-size:clamp(25px,6.4vw,36px);font-weight:500;line-height:1.12}
 .linea .nombre span{color:#9a7a5c;font-style:italic}
-.linea .frase{
-  display:block;margin-top:7px;
-  font-family:"Manrope",sans-serif;font-size:15px;line-height:1.45;
-  color:rgba(15,11,10,.68);
-}
-.linea .mas{
-  flex:none;font-family:"Bodoni Moda",serif;font-size:30px;line-height:1;
-  color:#9a7a5c;transition:transform .35s ease;
-}
-.linea.abierta .mas{transform:rotate(45deg)}
-.linea .detalle{
-  max-height:0;overflow:hidden;transition:max-height .45s ease;
-}
-.linea .detalle p{
-  padding:0 2px 28px;max-width:52ch;
-  font-size:15.5px;line-height:1.65;color:rgba(15,11,10,.78);
-}
+.linea .frase{display:block;margin-top:7px;font-size:15px;line-height:1.45;color:rgba(15,11,10,.68)}
+.linea .flecha{flex:none;width:44px;height:44px;border:1px solid rgba(154,122,92,.55);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:#9a7a5c;transition:transform .3s ease,background .3s ease}
+.linea>button:active .flecha{transform:translateX(4px);background:rgba(199,161,134,.18)}
 
-/* ---------- Método ---------- */
-.metodo{
-  background:var(--obsidian);color:var(--ivory);
-  padding:96px var(--pad) 88px;
-}
+/* Vista completa de rama */
+#rama{position:fixed;inset:0;z-index:80;background:var(--obsidian);color:var(--ivory);
+  transform:translateY(100%);transition:transform .5s cubic-bezier(.32,.72,.24,1);visibility:hidden;
+  display:flex;flex-direction:column}
+#rama.abierta{transform:none;visibility:visible}
+#rama .barra{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:calc(16px + env(safe-area-inset-top)) var(--pad) 8px}
+#volver{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--obsidian);background:var(--ivory);border-radius:999px;padding:15px 26px}
+#volver:active{transform:scale(.97)}
+#rama .marca{font-family:"Bodoni Moda",serif;letter-spacing:.34em;font-size:15px;white-space:nowrap}
+#rama .cuerpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 0 calc(40px + env(safe-area-inset-bottom))}
+#rama .cab{padding:0 var(--pad);max-width:760px;margin:0 auto}
+#rama .cab .kicker{color:var(--champagne)}
+#rama h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(36px,9.5vw,60px);line-height:1.08}
+#rama h2 span{color:var(--champagne);font-style:italic}
+#rama .frase-rama{margin-top:14px;font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(19px,5vw,24px);color:var(--champagne)}
+#rama .descripcion{margin-top:22px;font-size:16px;line-height:1.7;color:rgba(241,235,226,.82);max-width:56ch}
+#rama .servicios-t{padding:44px var(--pad) 18px;max-width:760px;margin:0 auto;
+  font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--champagne)}
+.carrusel{display:flex;gap:16px;overflow-x:auto;padding:6px var(--pad) 10px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.carrusel::-webkit-scrollbar{display:none}
+.tarjeta{flex:0 0 min(78vw,340px);scroll-snap-align:start;border:1px solid rgba(199,161,134,.4);border-radius:20px;
+  padding:30px 26px 34px;background:linear-gradient(165deg,rgba(199,161,134,.14),rgba(199,161,134,.03) 55%)}
+.tarjeta .num{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--champagne);font-size:17px}
+.tarjeta h3{margin-top:16px;font-family:"Bodoni Moda",serif;font-weight:500;font-size:26px;line-height:1.2}
+.tarjeta p{margin-top:14px;font-size:15px;line-height:1.65;color:rgba(241,235,226,.78)}
+.puntos{display:flex;justify-content:center;gap:9px;padding:20px 0 4px}
+.puntos span{width:7px;height:7px;border-radius:50%;background:rgba(241,235,226,.28);transition:background .3s ease,transform .3s ease}
+.puntos span.activo{background:var(--champagne);transform:scale(1.35)}
+#rama .cta{padding:36px var(--pad) 0;max-width:760px;margin:0 auto}
+#rama .cta a{display:inline-flex;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid rgba(199,161,134,.8);border-radius:999px;padding:16px 28px;color:var(--ivory)}
+
+/* Método */
+.metodo{background:var(--obsidian);color:var(--ivory);padding:96px var(--pad) 88px}
 .metodo .kicker{color:var(--champagne)}
-.paso{
-  display:flex;align-items:center;gap:26px;
-  padding:20px 2px;border-top:1px solid rgba(241,235,226,.14);
-}
+.paso{display:flex;align-items:center;gap:26px;padding:20px 2px;border-top:1px solid rgba(241,235,226,.14)}
 .paso:last-child{border-bottom:1px solid rgba(241,235,226,.14)}
-.paso .letra{
-  font-family:"Bodoni Moda",serif;font-size:52px;line-height:1;
-  color:var(--champagne);width:44px;flex:none;text-align:center;
-}
-.paso .palabra{
-  font-family:"Bodoni Moda",serif;font-size:24px;font-weight:500;line-height:1.15;
-}
-.paso .que{
-  margin-top:4px;font-size:14.5px;line-height:1.5;color:rgba(241,235,226,.66);
-}
+.paso .letra{font-family:"Bodoni Moda",serif;font-size:52px;line-height:1;color:var(--champagne);width:44px;flex:none;text-align:center}
+.paso .palabra{font-family:"Bodoni Moda",serif;font-size:24px;font-weight:500;line-height:1.15}
+.paso .que{margin-top:4px;font-size:14.5px;line-height:1.5;color:rgba(241,235,226,.66)}
 
-/* ---------- Cierre ---------- */
+/* Cierre */
 .cierre{align-items:center;justify-content:center;text-align:center}
 .cierre::after{background:rgba(15,11,10,.58)}
-.cierre .content{
-  padding:120px var(--pad) calc(48px + env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;align-items:center;
-}
-.cierre h2{
-  font-family:"Bodoni Moda",serif;font-weight:500;
-  font-size:clamp(34px,9vw,60px);line-height:1.14;max-width:14ch;text-wrap:balance;
-}
+.cierre .content{padding:120px var(--pad) calc(48px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.cierre h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(34px,9vw,60px);line-height:1.14;max-width:14ch;text-wrap:balance}
 .cierre h2 em{font-style:italic;color:var(--champagne)}
-.contacto{
-  display:flex;flex-direction:column;gap:12px;margin-top:42px;
-  width:min(330px,100%);
-}
-.contacto a{
-  display:block;padding:17px 24px;border-radius:999px;
-  font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  transition:transform .25s ease;
-}
+.contacto{display:flex;flex-direction:column;gap:12px;margin-top:42px;width:min(330px,100%)}
+.contacto a{display:block;padding:17px 24px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:transform .25s ease}
 .contacto a:active{transform:scale(.97)}
 .contacto .principal{background:var(--ivory);color:var(--obsidian)}
 .contacto .secundario{border:1px solid rgba(241,235,226,.6);color:var(--ivory)}
-.ramon{
-  margin-top:46px;font-size:13.5px;line-height:1.7;
-  color:rgba(241,235,226,.75);max-width:38ch;
-}
+.ramon{margin-top:46px;font-size:13.5px;line-height:1.7;color:rgba(241,235,226,.75);max-width:38ch}
 .ramon strong{color:var(--ivory);font-weight:600}
-footer{
-  position:relative;z-index:2;width:100%;
-  padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));
-  text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(241,235,226,.5);
-}
+footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,235,226,.5)}
 
-/* ---------- Escritorio ---------- */
-@media (min-width:900px){
-  :root{--pad:56px}
-  .screen .content{padding-bottom:72px}
-  .linea .frase{font-size:16px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
+@media (min-width:900px){:root{--pad:56px}.screen .content{padding-bottom:120px}.linea .frase{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="con-intro">
 
-<!-- Intro · el acento forma Ítaca -->
-<div id="intro" role="button" aria-label="Saltar introducción">
-  <video id="video-intro" src="assets/intro-itaca.mp4"
-         autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+<!-- Intro · el acento forma Ítaca. Al terminar aparece «Entrar»; tocarlo desbloquea el sonido. -->
+<div id="intro">
+  <video id="video-intro" src="assets/intro-itaca.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+  <button id="entrar" type="button">Entrar</button>
 </div>
 
 <header>
@@ -235,19 +156,21 @@ footer{
   <a class="wa-top" href="https://wa.me/34749085913" target="_blank" rel="noopener">WhatsApp</a>
 </header>
 
+<button id="sonido" type="button" aria-pressed="false" aria-label="Activar o silenciar el sonido">
+  <span class="dot"></span><span id="sonido-texto">Sonido</span>
+</button>
+
 <!-- 1 · Claudia -->
 <section class="screen" id="inicio">
-  <video class="bg" id="video-claudia" src="assets/claudia-mediterraneo.mp4"
+  <video class="bg hablante" id="video-claudia" src="assets/claudia-mediterraneo.mp4"
          poster="assets/claudia-mediterraneo-poster.jpg"
-         autoplay muted loop playsinline preload="auto"
+         muted playsinline preload="auto"
          aria-label="Claudia, talento virtual de Ítaca Models, hablando a cámara"></video>
   <div class="content">
     <p class="eyebrow">Ítaca IA Solutions · Málaga</p>
     <h1>Todo empieza con un <em>acento.</em></h1>
     <div class="actions">
-      <button class="btn btn-solid" data-sonido="video-claudia" aria-pressed="false">
-        <span class="dot"></span><span>Escuchar a Claudia</span>
-      </button>
+      <button class="btn btn-ghost replay" type="button" data-replay="video-claudia" hidden>Escuchar de nuevo</button>
       <a class="btn btn-ghost" href="#giovanni">Descubrir ↓</a>
     </div>
   </div>
@@ -255,18 +178,16 @@ footer{
 
 <!-- 2 · Giovanni -->
 <section class="screen" id="giovanni">
-  <video class="bg" id="video-giovanni" src="assets/giovanni-man-itaca.mp4"
+  <video class="bg hablante" id="video-giovanni" src="assets/giovanni-man-itaca.mp4"
          poster="assets/giovanni-man-itaca-poster.jpg"
-         autoplay muted loop playsinline preload="metadata"
+         muted playsinline preload="metadata"
          aria-label="Giovanni, talento virtual de Ítaca Models, hablando a cámara"></video>
   <div class="content">
     <p class="eyebrow">Giovanni · Ítaca Models</p>
     <h2 class="frases">Presencia que se <em>recuerda.</em></h2>
     <div class="actions">
-      <button class="btn btn-solid" data-sonido="video-giovanni" aria-pressed="false">
-        <span class="dot"></span><span>Escuchar a Giovanni</span>
-      </button>
-      <a class="btn btn-ghost" href="#lineas">Qué hacemos ↓</a>
+      <button class="btn btn-ghost replay" type="button" data-replay="video-giovanni" hidden>Escuchar de nuevo</button>
+      <a class="btn btn-ghost" id="descubrir-giovanni" href="#lineas" hidden>Descubrir qué hacemos ↓</a>
     </div>
   </div>
 </section>
@@ -276,50 +197,22 @@ footer{
   <div class="wrap">
     <p class="kicker">Cuatro líneas, una Ítaca</p>
     <h2>¿Qué necesita<br>tu negocio?</h2>
-
-    <div class="linea">
-      <button aria-expanded="false">
-        <span>
-          <span class="nombre">Ítaca <span>IA Solutions</span></span>
-          <span class="frase">Automatiza tareas y gana tiempo.</span>
-        </span>
-        <span class="mas" aria-hidden="true">+</span>
-      </button>
-      <div class="detalle"><p>Automatización de tareas, documentos y avisos. Asistentes y agentes de IA hechos a medida de tu proceso, no al revés.</p></div>
-    </div>
-
-    <div class="linea">
-      <button aria-expanded="false">
-        <span>
-          <span class="nombre">Ítaca <span>Data</span></span>
-          <span class="frase">Datos fiables. Decisiones con confianza.</span>
-        </span>
-        <span class="mas" aria-hidden="true">+</span>
-      </button>
-      <div class="detalle"><p>Limpieza y validación de clientes, referencias y catálogos. Recibes el archivo limpio, tu original intacto y el registro de cada cambio.</p></div>
-    </div>
-
-    <div class="linea">
-      <button aria-expanded="false">
-        <span>
-          <span class="nombre">Ítaca <span>Models</span></span>
-          <span class="frase">Contenido que refuerza tu marca.</span>
-        </span>
-        <span class="mas" aria-hidden="true">+</span>
-      </button>
-      <div class="detalle"><p>Claudia y Giovanni, talento virtual para campañas, catálogo y redes. Imagen y vídeo con la identidad de tu marca, sin montar una sesión cada vez.</p></div>
-    </div>
-
-    <div class="linea">
-      <button aria-expanded="false">
-        <span>
-          <span class="nombre">Ítaca <span>360Tour</span></span>
-          <span class="frase">Acerca tus espacios a tus clientes.</span>
-        </span>
-        <span class="mas" aria-hidden="true">+</span>
-      </button>
-      <div class="detalle"><p>Visitas virtuales para inmobiliarias, alojamientos y bodegas. Tu espacio, explorable desde cualquier lugar con un solo enlace.</p></div>
-    </div>
+    <div class="linea"><button type="button" data-rama="ia" aria-haspopup="dialog">
+      <span><span class="nombre">Ítaca <span>IA Solutions</span></span>
+      <span class="frase">Automatiza tareas y gana tiempo.</span></span>
+      <span class="flecha" aria-hidden="true">→</span></button></div>
+    <div class="linea"><button type="button" data-rama="data" aria-haspopup="dialog">
+      <span><span class="nombre">Ítaca <span>Data</span></span>
+      <span class="frase">Datos fiables. Decisiones con confianza.</span></span>
+      <span class="flecha" aria-hidden="true">→</span></button></div>
+    <div class="linea"><button type="button" data-rama="models" aria-haspopup="dialog">
+      <span><span class="nombre">Ítaca <span>Models</span></span>
+      <span class="frase">Contenido que refuerza tu marca.</span></span>
+      <span class="flecha" aria-hidden="true">→</span></button></div>
+    <div class="linea"><button type="button" data-rama="tour" aria-haspopup="dialog">
+      <span><span class="nombre">Ítaca <span>360Tour</span></span>
+      <span class="frase">Acerca tus espacios a tus clientes.</span></span>
+      <span class="flecha" aria-hidden="true">→</span></button></div>
   </div>
 </section>
 
@@ -338,8 +231,7 @@ footer{
 
 <!-- 5 · Cierre -->
 <section class="screen cierre" id="contacto">
-  <video class="bg" src="assets/real-solutions.mp4"
-         autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <video class="bg" src="assets/real-solutions.mp4" autoplay muted playsinline preload="metadata" aria-hidden="true"></video>
   <div class="content">
     <h2>Un método, un compromiso, <em>un resultado.</em></h2>
     <nav class="contacto" aria-label="Contacto">
@@ -353,91 +245,346 @@ footer{
   <footer>Ítaca IA Solutions</footer>
 </section>
 
+<!-- Vista completa de cada rama -->
+<div id="rama" role="dialog" aria-modal="true" aria-labelledby="rama-nombre" hidden>
+  <div class="barra">
+    <button id="volver" type="button">← Volver</button>
+    <span class="marca">ÍTACA</span>
+  </div>
+  <div class="cuerpo" id="rama-cuerpo">
+    <div class="cab">
+      <p class="kicker" id="rama-kicker"></p>
+      <h2 id="rama-nombre"></h2>
+      <p class="frase-rama" id="rama-frase"></p>
+      <p class="descripcion" id="rama-descripcion"></p>
+    </div>
+    <p class="servicios-t">Servicios</p>
+    <div class="carrusel" id="carrusel" aria-label="Servicios de esta rama"></div>
+    <div class="puntos" id="puntos" aria-hidden="true"></div>
+    <div class="cta"><a href="https://wa.me/34749085913" target="_blank" rel="noopener">Hablar con Ítaca →</a></div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Intro: se desvanece sola, se salta con un toque y nunca bloquea */
-  var intro = document.getElementById("intro");
-  var videoIntro = document.getElementById("video-intro");
-  var introHecha = false;
-  function cerrarIntro() {
-    if (introHecha || !intro) { return; }
-    introHecha = true;
-    document.body.classList.remove("con-intro");
-    intro.classList.add("sale");
-    window.setTimeout(function () { intro.remove(); }, reducido ? 0 : 650);
-  }
-  if (reducido) {
-    cerrarIntro();
-  } else if (intro && videoIntro) {
-    videoIntro.addEventListener("ended", cerrarIntro);
-    videoIntro.addEventListener("error", cerrarIntro);
-    intro.addEventListener("click", cerrarIntro);
-    window.setTimeout(cerrarIntro, 3500);
-    videoIntro.play().catch(cerrarIntro);
-  } else {
-    cerrarIntro();
-  }
-  var videos = Array.prototype.slice.call(document.querySelectorAll("video.bg"));
+  /* ===== Estado global de sonido =====
+     El navegador bloquea el audio hasta un gesto: tocar la intro («Entrar»)
+     o el botón de sonido lo desbloquea y a partir de ahí todo suena solo. */
+  var sonido = false;          /* ¿hay permiso de audio? */
+  var silenciado = false;      /* preferencia del usuario con el botón */
+  var btnSonido = document.getElementById("sonido");
+  var textoSonido = document.getElementById("sonido-texto");
+  var claudia = document.getElementById("video-claudia");
+  var giovanni = document.getElementById("video-giovanni");
+  var hablantes = [claudia, giovanni];
+  var visibles = {};           /* id -> bool, según IntersectionObserver */
+  var entrado = false;         /* el usuario tocó «Entrar» tras la intro */
+  var reproducido = {};        /* id -> true cuando la pieza ya sonó entera (sin bucle) */
 
+  function aplicarSonido() {
+    hablantes.forEach(function (v) { v.muted = !(sonido && !silenciado); });
+    var activo = sonido && !silenciado;
+    btnSonido.classList.toggle("activo", activo);
+    btnSonido.classList.toggle("invita", entrado && !sonido);
+    btnSonido.setAttribute("aria-pressed", activo ? "true" : "false");
+    textoSonido.textContent = activo ? "Silenciar" : "Sonido";
+  }
+  function desbloquearAudio() {
+    if (!sonido) { sonido = true; silenciado = false; aplicarSonido(); }
+  }
+  btnSonido.addEventListener("click", function () {
+    if (!sonido) {
+      desbloquearAudio();
+      /* Sin reiniciar: si la pieza visible aún no terminó, sigue con sonido */
+      hablantes.forEach(function (v) {
+        if (entrado && visibles[v.id] && !reproducido[v.id] && v.paused) {
+          v.play().catch(function () {});
+        }
+      });
+    } else {
+      silenciado = !silenciado;
+      aplicarSonido();
+    }
+  });
+
+  /* Solo se reproduce el vídeo visible; al salir de pantalla se pausa.
+     Claudia y Giovanni suenan UNA sola vez, sin bucle. */
+  var fondo = document.querySelector(".cierre video.bg");
+  var todos = hablantes.concat([fondo]);
+  function puedeSonar(v) {
+    if (v === fondo) { return !reproducido[v.id || "fondo"]; }
+    return entrado && !reproducido[v.id];
+  }
   if (reducido) {
-    videos.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+    todos.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+    document.getElementById("descubrir-giovanni").hidden = false;
   } else if ("IntersectionObserver" in window) {
     var ojo = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
-        if (e.isIntersecting) { e.target.play().catch(function () {}); }
-        else if (e.target.muted) { e.target.pause(); }
+        visibles[e.target.id] = e.isIntersecting;
+        if (e.isIntersecting) {
+          if (puedeSonar(e.target)) { e.target.play().catch(function () {}); }
+        } else { e.target.pause(); }
       });
-    }, { threshold: 0.35 });
-    videos.forEach(function (v) { ojo.observe(v); });
+    }, { threshold: 0.45 });
+    todos.forEach(function (v) { ojo.observe(v); });
   }
+  fondo.addEventListener("ended", function () { reproducido.fondo = true; });
 
-  document.querySelectorAll("[data-sonido]").forEach(function (btn) {
-    var video = document.getElementById(btn.getAttribute("data-sonido"));
-    var etiqueta = btn.querySelector("span:last-child");
-    var textoOriginal = etiqueta.textContent;
+  /* ===== Flujo sin bucle: intro → botón Entrar → Claudia (1 vez) → Giovanni (1 vez) ===== */
+  var autoAvance = !reducido;   /* se cancela si el usuario toma el control */
+  function cancelarAutoAvance() { autoAvance = false; }
+  ["wheel", "touchmove"].forEach(function (ev) {
+    window.addEventListener(ev, cancelarAutoAvance, { passive: true });
+  });
+  window.addEventListener("keydown", function (e) {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].indexOf(e.key) >= 0) {
+      cancelarAutoAvance();
+    }
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", cancelarAutoAvance);
+  });
+
+  function botonRepetir(v) {
+    return document.querySelector('[data-replay="' + v.id + '"]');
+  }
+  var claudiaPrimeraVez = true;
+  claudia.addEventListener("ended", function () {
+    reproducido[claudia.id] = true;      /* sin bucle: queda el último fotograma */
+    botonRepetir(claudia).hidden = false;
+    if (claudiaPrimeraVez && autoAvance) {
+      claudiaPrimeraVez = false;
+      document.getElementById("giovanni").scrollIntoView({ behavior: "smooth" });
+      /* Giovanni arranca al hacerse visible (observer) o ya, si ya lo está */
+      window.setTimeout(function () {
+        if (!reproducido[giovanni.id]) { giovanni.play().catch(function () {}); }
+      }, 900);
+    } else {
+      claudiaPrimeraVez = false;
+    }
+  });
+  giovanni.addEventListener("ended", function () {
+    reproducido[giovanni.id] = true;     /* sin bucle */
+    botonRepetir(giovanni).hidden = false;
+    document.getElementById("descubrir-giovanni").hidden = false;
+  });
+  document.querySelectorAll("[data-replay]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (video.muted) {
-        videos.forEach(function (v) { if (v !== video) { v.muted = true; } });
-        document.querySelectorAll("[data-sonido]").forEach(function (b) {
-          b.setAttribute("aria-pressed", "false");
-          var e = b.querySelector("span:last-child");
-          if (b !== btn && e.textContent === "Silenciar") {
-            e.textContent = b.getAttribute("data-sonido") === "video-claudia"
-              ? "Escuchar a Claudia" : "Escuchar a Giovanni";
-          }
-        });
-        video.muted = false;
-        video.currentTime = 0;
-        video.play().catch(function () {});
-        etiqueta.textContent = "Silenciar";
-        btn.setAttribute("aria-pressed", "true");
-      } else {
-        video.muted = true;
-        etiqueta.textContent = textoOriginal;
-        btn.setAttribute("aria-pressed", "false");
-      }
+      var v = document.getElementById(btn.getAttribute("data-replay"));
+      btn.hidden = true;
+      reproducido[v.id] = false;
+      desbloquearAudio();
+      silenciado = false;
+      aplicarSonido();
+      v.currentTime = 0;
+      v.play().catch(function () {});
     });
   });
 
-  document.querySelectorAll(".linea > button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var linea = btn.parentElement;
-      var detalle = linea.querySelector(".detalle");
-      var abierta = linea.classList.contains("abierta");
-      document.querySelectorAll(".linea.abierta").forEach(function (otra) {
-        otra.classList.remove("abierta");
-        otra.querySelector(".detalle").style.maxHeight = "0";
-        otra.querySelector("button").setAttribute("aria-expanded", "false");
-      });
-      if (!abierta) {
-        linea.classList.add("abierta");
-        detalle.style.maxHeight = detalle.scrollHeight + "px";
-        btn.setAttribute("aria-expanded", "true");
-      }
+  /* ===== Intro: se reproduce una vez; al terminar aparece «Entrar» y espera ===== */
+  var intro = document.getElementById("intro");
+  var videoIntro = document.getElementById("video-intro");
+  var btnEntrar = document.getElementById("entrar");
+  var entrarMostrado = false;
+  function mostrarEntrar() {
+    if (entrarMostrado || entrado) { return; }
+    entrarMostrado = true;
+    if (videoIntro) { videoIntro.pause(); }  /* el logo queda en pantalla */
+    btnEntrar.classList.add("visible");
+    btnEntrar.focus({ preventScroll: true });
+  }
+  btnEntrar.addEventListener("click", function () {
+    if (entrado) { return; }
+    entrado = true;
+    desbloquearAudio();               /* este gesto desbloquea el audio */
+    silenciado = false;
+    document.body.classList.remove("con-intro");
+    intro.classList.add("sale");
+    claudia.currentTime = 0;
+    aplicarSonido();
+    claudia.play().catch(function () {
+      claudia.muted = true;
+      claudia.play().catch(function () {});
     });
+    window.setTimeout(function () { intro.remove(); }, reducido ? 0 : 650);
+  });
+  if (reducido) {
+    mostrarEntrar();                  /* directo al botón, sin esperar la animación */
+  } else if (intro && videoIntro) {
+    videoIntro.addEventListener("ended", mostrarEntrar);
+    videoIntro.addEventListener("error", mostrarEntrar);
+    window.setTimeout(mostrarEntrar, 3500);   /* seguridad si el vídeo se atasca */
+    videoIntro.play().catch(mostrarEntrar);
+  } else {
+    mostrarEntrar();
+  }
+  aplicarSonido();
+
+  /* ===== Ramas: descripción completa con carrusel automático ===== */
+  var RAMAS = {
+    ia: {
+      kicker: "Automatización y soluciones con IA",
+      nombre: "Ítaca <span>IA Solutions</span>",
+      frase: "Automatiza tareas y gana tiempo.",
+      descripcion: "Simplificamos procesos mediante automatización e inteligencia artificial aplicada a tu negocio. Menos tareas manuales y procesos más ágiles: analizamos tu situación y proponemos un trabajo con objetivos concretos, presupuesto definido y entregables verificables.",
+      servicios: [
+        ["Automatización de procesos", "Automatizamos tareas, documentos, avisos y flujos de trabajo. El sistema recibe solicitudes desde formularios o correo, clasifica y prepara la información, y entrega el resultado validado cuando procede. Menos gestión manual, más tiempo para tu negocio."],
+        ["Asistentes y agentes de IA", "Asistentes para consultas, atención y acceso a información, hechos a medida de tu proceso. Responden con tus datos y tus reglas, y derivan a una persona cuando hace falta."],
+        ["Desarrollo tecnológico", "Aplicaciones e integraciones para resolver necesidades concretas: herramientas internas, cuadros de mando y conexiones entre tus sistemas actuales, sin cambiar tu forma de trabajar de un día para otro."],
+        ["Consultoría e implantación", "Diseñamos y probamos una solución ajustada a tu negocio antes de implantarla. Alcance, plazos y coste acordados por escrito, con comunicación clara durante todo el encargo."]
+      ]
+    },
+    data: {
+      kicker: "Limpieza y calidad de datos",
+      nombre: "Ítaca <span>Data</span>",
+      frase: "Datos fiables. Decisiones con confianza.",
+      descripcion: "Entregamos archivos limpios y validados para reducir el tiempo que dedicas a corregir datos. No entregamos una caja negra: sabrás qué se ha corregido, por qué, bajo qué criterio y qué sigue pendiente de tu decisión.",
+      servicios: [
+        ["Auditoría y limpieza", "Detectamos errores, duplicados y campos incompletos en tus clientes, referencias y registros. No inventamos valores ni eliminamos registros dudosos: se marcan para tu revisión."],
+        ["Normalización e integración", "Unificamos formatos y cruzamos archivos para detectar incoherencias entre listados, expedientes y contactos, dejando un único dato fiable donde antes había tres versiones."],
+        ["Catálogos, CRM y ERP", "Depuramos productos, referencias y contactos para su uso en sistemas de gestión, y colaboramos con implantadores de CRM y ERP que necesitan externalizar tareas de calidad de datos."],
+        ["Preparación para análisis e IA", "Estructuramos tus datos para informes, migraciones, automatizaciones y modelos de IA: patrones de compra, clientes dormidos y previsión de ventas sobre una base limpia."],
+        ["Entregables trazables", "Archivo limpio en Excel, CSV o el formato acordado; tu original intacto, porque trabajamos sobre una copia; registro de cambios con qué se modificó y por qué; e incidencias señaladas para revisar."]
+      ]
+    },
+    models: {
+      kicker: "Talento virtual y producción audiovisual",
+      nombre: "Ítaca <span>Models</span>",
+      frase: "Contenido que refuerza tu marca.",
+      descripcion: "Virtual Talent for Brands. Creamos imágenes, vídeos y talento virtual con la identidad de tu marca. Claudia y Giovanni son el talento virtual de Ítaca Models: presencia editorial mediterránea, lista para tus campañas sin montar una sesión cada vez.",
+      servicios: [
+        ["Modelos y personajes digitales", "Modelos digitales para tus productos, anuncios y campañas, con una identidad visual constante en cada pieza. Claudia y Giovanni ya hablan por Ítaca; pueden hablar por tu marca."],
+        ["Campañas y contenido de marca", "Imágenes y vídeos para publicidad, moda, redes y comunicación, en los formatos que necesite cada canal: vertical para redes, horizontal para web y presentaciones."],
+        ["Presentación de productos", "Piezas visuales para mostrar tus productos con acabado editorial: catálogo, escaparate digital y lanzamientos, sin depender de sesiones fotográficas ni de la agenda de nadie."]
+      ]
+    },
+    tour: {
+      kicker: "Visitas virtuales y experiencias 360°",
+      nombre: "Ítaca <span>360Tour</span>",
+      frase: "Acerca tus espacios a tus clientes.",
+      descripcion: "Visitas 360° para inmobiliarias, alojamientos, bodegas, destinos turísticos y otros espacios. Tus clientes exploran el lugar antes de desplazarse, y tú recibes un enlace listo para compartir e integrar en tu web.",
+      servicios: [
+        ["Visitas virtuales interactivas", "Tus clientes recorren el espacio antes de visitarlo, a su ritmo y desde cualquier dispositivo. Ideal para inmuebles, alojamientos y salas de eventos."],
+        ["Experiencias turísticas digitales", "Rutas, audioguías y oficinas virtuales para descubrir destinos: información disponible también cuando la oficina física está cerrada."],
+        ["Contenido inmersivo", "Información, audio y puntos interactivos para enriquecer la visita y contar lo que una foto no cuenta de cada rincón."],
+        ["Integración y difusión", "Recibes un enlace para compartir la visita e integrarla en tu web, con opciones de realidad virtual y asistentes interactivos según alcance y compatibilidad."]
+      ]
+    }
+  };
+
+  var vista = document.getElementById("rama");
+  var carrusel = document.getElementById("carrusel");
+  var puntos = document.getElementById("puntos");
+  var cuerpo = document.getElementById("rama-cuerpo");
+  var ramaAbierta = null;
+  var historialPuesto = false;
+
+  /* Carrusel: desplazamiento automático lento, va y viene */
+  var dir = 1, carruselActivo = false, pausaHasta = 0, ultimoT = 0;
+  function pasoCarrusel(t) {
+    if (!carruselActivo) { return; }
+    var dt = ultimoT ? Math.min(t - ultimoT, 50) : 16;
+    ultimoT = t;
+    if (!reducido && t > pausaHasta) {
+      var max = carrusel.scrollWidth - carrusel.clientWidth;
+      if (max > 4) {
+        carrusel.scrollLeft += dir * dt * 0.035; /* ~35 px/s, lento y elegante */
+        if (carrusel.scrollLeft >= max - 1) { dir = -1; }
+        if (carrusel.scrollLeft <= 1) { dir = 1; }
+      }
+    }
+    requestAnimationFrame(pasoCarrusel);
+  }
+  function pausarCarrusel() { pausaHasta = performance.now() + 3500; }
+  ["pointerdown", "touchstart", "wheel"].forEach(function (ev) {
+    carrusel.addEventListener(ev, pausarCarrusel, { passive: true });
+  });
+  carrusel.addEventListener("scroll", function () {
+    var tarjetas = carrusel.children.length;
+    if (!tarjetas) { return; }
+    var paso = carrusel.scrollWidth / tarjetas;
+    var idx = Math.min(tarjetas - 1, Math.round(carrusel.scrollLeft / paso));
+    Array.prototype.forEach.call(puntos.children, function (p, i) {
+      p.classList.toggle("activo", i === idx);
+    });
+  }, { passive: true });
+
+  function abrirRama(clave, desdeHistorial) {
+    var r = RAMAS[clave];
+    if (!r) { return; }
+    ramaAbierta = clave;
+    document.getElementById("rama-kicker").textContent = r.kicker;
+    document.getElementById("rama-nombre").innerHTML = r.nombre;
+    document.getElementById("rama-frase").textContent = r.frase;
+    document.getElementById("rama-descripcion").textContent = r.descripcion;
+    carrusel.innerHTML = "";
+    puntos.innerHTML = "";
+    r.servicios.forEach(function (s, i) {
+      var t = document.createElement("article");
+      t.className = "tarjeta";
+      var num = document.createElement("p"); num.className = "num";
+      num.textContent = "0" + (i + 1);
+      var h = document.createElement("h3"); h.textContent = s[0];
+      var p = document.createElement("p"); p.textContent = s[1];
+      t.appendChild(num); t.appendChild(h); t.appendChild(p);
+      carrusel.appendChild(t);
+      var punto = document.createElement("span");
+      if (i === 0) { punto.classList.add("activo"); }
+      puntos.appendChild(punto);
+    });
+    carrusel.scrollLeft = 0;
+    cuerpo.scrollTop = 0;
+    dir = 1;
+    vista.hidden = false;
+    /* Forzar reflow para que la transición de subida se vea */
+    void vista.offsetHeight;
+    vista.classList.add("abierta");
+    document.body.classList.add("con-rama");
+    document.getElementById("volver").focus({ preventScroll: true });
+    if (!desdeHistorial) {
+      try {
+        history.pushState({ rama: clave }, "", "#rama-" + clave);
+        historialPuesto = true;
+      } catch (e) { historialPuesto = false; }
+    }
+    carruselActivo = true;
+    ultimoT = 0;
+    pausaHasta = performance.now() + 1200; /* deja leer la primera tarjeta */
+    requestAnimationFrame(pasoCarrusel);
+  }
+
+  function cerrarRama(desdeHistorial) {
+    if (!ramaAbierta) { return; }
+    ramaAbierta = null;
+    carruselActivo = false;
+    vista.classList.remove("abierta");
+    document.body.classList.remove("con-rama");
+    window.setTimeout(function () { if (!ramaAbierta) { vista.hidden = true; } }, reducido ? 0 : 520);
+    if (!desdeHistorial && historialPuesto) {
+      historialPuesto = false;
+      history.back();
+    }
+  }
+
+  document.querySelectorAll("[data-rama]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      cancelarAutoAvance();
+      abrirRama(btn.getAttribute("data-rama"), false);
+    });
+  });
+  document.getElementById("volver").addEventListener("click", function () {
+    cerrarRama(false);
+  });
+  window.addEventListener("popstate", function () {
+    historialPuesto = false;
+    if (ramaAbierta) { cerrarRama(true); }
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ramaAbierta) { cerrarRama(false); }
   });
 })();
 </script>
