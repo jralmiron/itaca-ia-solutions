@@ -185,6 +185,8 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 #ficha .ficha-rasgos{margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne)}
 #ficha .ficha-desc{margin-top:22px;font-size:16.5px;line-height:1.75;color:rgba(241,235,226,.86)}
 #ficha .ficha-cta{margin-top:34px}
+#ficha .movimiento{margin-top:36px}
+#ficha .media-t{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne);margin-bottom:18px}
 #ficha .ficha-cta a{display:inline-flex;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
   border:1px solid rgba(199,161,134,.8);border-radius:999px;padding:16px 28px;color:var(--ivory)}
 #rama .media>img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 22%;border-radius:20px;border:1px solid rgba(199,161,134,.35);display:block}
@@ -380,6 +382,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
         <h3 id="ficha-nombre"></h3>
         <p class="ficha-rasgos" id="ficha-rasgos"></p>
         <p class="ficha-desc" id="ficha-desc"></p>
+        <div id="ficha-galeria"></div>
         <p class="ficha-cta"><a id="ficha-wa" href="https://wa.me/34749085913" target="_blank" rel="noopener">Hablar con Ítaca →</a></p>
       </div>
     </div>
@@ -591,23 +594,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"5\" aria-haspopup=\"dialog\"><img src="assets/modelo-david.jpg" alt="David, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">David</span><span class="modelo-rasgos">Atractivo · Versátil · Urbano</span></figcaption></button></figure>'
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"6\" aria-haspopup=\"dialog\"><img src="assets/modelo-rafael.jpg" alt="Rafael, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Rafael</span><span class="modelo-rasgos">Natural · Elegante · Contemporáneo</span></figcaption></button></figure>'
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"7\" aria-haspopup=\"dialog\"><img src="assets/modelo-mateo.jpg" alt="Mateo, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Mateo</span><span class="modelo-rasgos">Espontáneo · Aventurero · Solar</span></figcaption></button></figure>'
-      +'</div><p class="pie">Toca un modelo para ver su ficha.</p>'
-      +'<div class="movimiento"><p class="media-t">En movimiento</p><div class="rejilla">'
-      +'<figure><video src="assets/models-presentacion.mp4" poster="assets/models-presentacion-poster.jpg" controls muted playsinline preload="metadata" aria-label="Claudia presentando un producto de moda"></video><figcaption><span class="modelo-nombre">Presentación</span><span class="modelo-rasgos">Claudia · Presentación de producto</span></figcaption></figure>'
-      +'<figure><video src="assets/models-giro360.mp4" poster="assets/models-giro360-poster.jpg" controls muted playsinline preload="metadata" aria-label="Claudia girando 360 grados"></video><figcaption><span class="modelo-nombre">Giro 360°</span><span class="modelo-rasgos">Claudia · Vista completa</span></figcaption></figure>'
-      +'<figure><video src="assets/models-orbita360.mp4" poster="assets/models-orbita360-poster.jpg" controls muted playsinline preload="metadata" aria-label="La cámara gira 360 grados alrededor de Claudia"></video><figcaption><span class="modelo-nombre">Cámara 360°</span><span class="modelo-rasgos">Claudia · Cámara 360°</span></figcaption></figure>'
-      +'<figure><video src="assets/models-editorial.mp4" poster="assets/models-claudia-editorial.jpg" controls muted playsinline preload="metadata" aria-label="Pieza editorial de Claudia"></video><figcaption><span class="modelo-nombre">Editorial</span><span class="modelo-rasgos">Pieza en vídeo · Claudia</span></figcaption></figure>'
-      +'<figure><img src="assets/models-vestido.jpg" alt="Claudia con vestido elegante, pieza editorial de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Noche</span><span class="modelo-rasgos">Claudia · Editorial</span></figcaption></figure>'
-      +'<figure><img src="assets/models-casual.jpg" alt="Claudia con jersey y vaqueros, pieza editorial de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Casual</span><span class="modelo-rasgos">Claudia · Editorial</span></figcaption></figure>'
-      +'<figure><img src="assets/models-claudia-summer.jpg" alt="Claudia con bikini blanco y camisa, outfit de verano de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Summer</span><span class="modelo-rasgos">Claudia · Outfit</span></figcaption></figure>'
-      +'<figure><img src="assets/models-claudia-primavera.jpg" alt="Claudia con blazer de cuadros y vaqueros, outfit urbano de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Primavera</span><span class="modelo-rasgos">Claudia · Outfit</span></figcaption></figure>'
-      +'<figure><img src="assets/models-claudia-blazer.jpg" alt="Claudia con blazer gris y jersey de cuello alto, outfit de invierno de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Blazer</span><span class="modelo-rasgos">Claudia · Outfit</span></figcaption></figure>'
-      +'<figure><img src="assets/models-claudia-jersey.jpg" alt="Claudia con jersey de punto crema, outfit de invierno de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Jersey</span><span class="modelo-rasgos">Claudia · Outfit</span></figcaption></figure>'
-      +'<figure><img src="assets/models-giovanni-aventura.jpg" alt="Giovanni con chaqueta de montaña frente a cumbres nevadas, outfit de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Aventura</span><span class="modelo-rasgos">Giovanni · Outfit</span></figcaption></figure>'
-      +'<figure><img src="assets/models-giovanni-elegante.jpg" alt="Giovanni con traje azul marino, outfit elegante de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Elegante</span><span class="modelo-rasgos">Giovanni · Outfit</span></figcaption></figure>'
-      +'<figure><img src="assets/models-giovanni-casual.jpg" alt="Giovanni con camisa verde y camiseta blanca, outfit casual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Casual</span><span class="modelo-rasgos">Giovanni · Outfit</span></figcaption></figure>'
-      +'<figure><img src="assets/models-giovanni-viaje.jpg" alt="Giovanni con chaqueta beige y gafas de sol en la ciudad, outfit de viaje de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Viaje</span><span class="modelo-rasgos">Giovanni · Outfit</span></figcaption></figure>'
-      +'</div></div>',
+      +'</div><p class="pie">Toca un modelo para ver su perfil.</p>',
       servicios: [
         ["Modelos y personajes digitales", "Modelos digitales para tus productos, anuncios y campañas, con una identidad visual constante en cada pieza. Claudia y Giovanni ya hablan por Ítaca; pueden hablar por tu marca."],
         ["Campañas y contenido de marca", "Imágenes y vídeos para publicidad, moda, redes y comunicación, en los formatos que necesite cada canal: vertical para redes, horizontal para web y presentaciones."],
@@ -671,21 +658,37 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
 
   /* ===== Casting Ítaca Models: ficha de cada modelo ===== */
   var MODELOS = [
-    { nombre: "Claudia", rasgos: "Natural · Auténtica · Versátil", foto: "assets/modelo-claudia.jpg",
+    { nombre: "Claudia", galeria: [
+        {video:"assets/models-presentacion.mp4", poster:"assets/models-presentacion-poster.jpg", titulo:"Presentación", pie:"Presentación de producto"},
+        {video:"assets/models-giro360.mp4", poster:"assets/models-giro360-poster.jpg", titulo:"Giro 360°", pie:"Vista completa"},
+        {video:"assets/models-orbita360.mp4", poster:"assets/models-orbita360-poster.jpg", titulo:"Cámara 360°", pie:"Cámara 360°"},
+        {video:"assets/models-editorial.mp4", poster:"assets/models-claudia-editorial.jpg", titulo:"Editorial", pie:"Pieza en vídeo"},
+        {foto:"assets/models-vestido.jpg", titulo:"Noche", pie:"Editorial"},
+        {foto:"assets/models-casual.jpg", titulo:"Casual", pie:"Editorial"},
+        {foto:"assets/models-claudia-summer.jpg", titulo:"Summer", pie:"Outfit"},
+        {foto:"assets/models-claudia-primavera.jpg", titulo:"Primavera", pie:"Outfit"},
+        {foto:"assets/models-claudia-blazer.jpg", titulo:"Blazer", pie:"Outfit"},
+        {foto:"assets/models-claudia-jersey.jpg", titulo:"Jersey", pie:"Outfit"}
+      ], rasgos: "Natural · Auténtica · Versátil", foto: "assets/modelo-claudia.jpg",
       desc: "Claudia, 35 años, de Málaga, es la presencia que abre Ítaca: cercana sin perder elegancia, con esa naturalidad que hace creíble cualquier mensaje. Transmite confianza y criterio, la sensación de que detrás de la marca hay una persona de verdad. Encaja como embajadora recurrente y en campañas de lifestyle, hoteles, belleza e inmobiliaria premium que buscan cercanía con acabado editorial." },
-    { nombre: "Mei", rasgos: "Elegante · Moderna · Cosmopolita", foto: "assets/modelo-mei.jpg",
+    { nombre: "Mei", galeria: [], rasgos: "Elegante · Moderna · Cosmopolita", foto: "assets/modelo-mei.jpg",
       desc: "Mei aporta una elegancia serena y precisa, con una mirada internacional que eleva cualquier pieza. Transmite modernidad y detalle: todo en ella parece pensado, nada sobra. Es la elección natural para moda, cosmética, tecnología y marcas premium que quieren proyectar una imagen urbana y contemporánea." },
-    { nombre: "Nia", rasgos: "Carismática · Natural · Poderosa", foto: "assets/modelo-nia.jpg",
+    { nombre: "Nia", galeria: [], rasgos: "Carismática · Natural · Poderosa", foto: "assets/modelo-nia.jpg",
       desc: "Nia entra en cuadro y la pieza gana energía: carisma, seguridad y una naturalidad que no necesita artificios. Transmite fuerza y alegría a la vez, una confianza que se contagia. Funciona especialmente en belleza, moda y campañas de marcas con carácter que quieren ser recordadas, no solo vistas." },
-    { nombre: "Elena", rasgos: "Fresca · Sofisticada · Cercana", foto: "assets/modelo-elena.jpg",
+    { nombre: "Elena", galeria: [], rasgos: "Fresca · Sofisticada · Cercana", foto: "assets/modelo-elena.jpg",
       desc: "Elena tiene la luz mediterránea en la mirada: frescura con sofisticación, sin distancia. Transmite bienestar y buen gusto, esa calma de las cosas bien hechas. Encaja en lifestyle, turismo, hogar y alimentación premium, y en marcas que quieren elegancia amable para un público amplio." },
-    { nombre: "Giovanni", rasgos: "Sólido · Cercano · Auténtico", foto: "assets/modelo-giovanni.jpg",
+    { nombre: "Giovanni", galeria: [
+        {foto:"assets/models-giovanni-aventura.jpg", titulo:"Aventura", pie:"Outfit"},
+        {foto:"assets/models-giovanni-elegante.jpg", titulo:"Elegante", pie:"Outfit"},
+        {foto:"assets/models-giovanni-casual.jpg", titulo:"Casual", pie:"Outfit"},
+        {foto:"assets/models-giovanni-viaje.jpg", titulo:"Viaje", pie:"Outfit"}
+      ], rasgos: "Sólido · Cercano · Auténtico", foto: "assets/modelo-giovanni.jpg",
       desc: "Giovanni, italo-español, entre los 35 y los 40, viste el traje sin rigidez: solidez con trato cercano. Transmite seguridad y palabra dada, la presencia de quien responde por lo que promete. Es ideal para inmobiliaria de lujo, hoteles, moda masculina y servicios que venden confianza, también como embajador de marca." },
-    { nombre: "David", rasgos: "Atractivo · Versátil · Urbano", foto: "assets/modelo-david.jpg",
+    { nombre: "David", galeria: [], rasgos: "Atractivo · Versátil · Urbano", foto: "assets/modelo-david.jpg",
       desc: "David es presencia contemporánea en estado puro: atractivo, actitud y un punto urbano que conecta al instante. Transmite energía y estilo propio, sin esfuerzo aparente. Encaja en streetwear, deporte, tecnología y marcas jóvenes que buscan una imagen actual y con personalidad." },
-    { nombre: "Rafael", rasgos: "Natural · Elegante · Contemporáneo", foto: "assets/modelo-rafael.jpg",
+    { nombre: "Rafael", galeria: [], rasgos: "Natural · Elegante · Contemporáneo", foto: "assets/modelo-rafael.jpg",
       desc: "Rafael combina naturalidad y elegancia con una calma creativa muy contemporánea. Transmite sensibilidad y buen criterio, una masculinidad tranquila que no necesita imponerse. Funciona en moda masculina, cosmética, diseño y marcas culturales que cuidan la estética tanto como el mensaje." },
-    { nombre: "Mateo", rasgos: "Espontáneo · Aventurero · Solar", foto: "assets/modelo-mateo.jpg",
+    { nombre: "Mateo", galeria: [], rasgos: "Espontáneo · Aventurero · Solar", foto: "assets/modelo-mateo.jpg",
       desc: "Mateo es el modelo del aire libre: espontáneo, solar y con esa sonrisa franca que invita a seguirle. Transmite libertad y ganas de vivir, energía de verano todo el año. Encaja en turismo activo, lifestyle, alimentación y marcas que quieren asociarse a experiencias y buen tiempo." }
   ];
   var ficha = document.getElementById("ficha");
@@ -699,6 +702,17 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     document.getElementById("ficha-nombre").textContent = m.nombre;
     document.getElementById("ficha-rasgos").textContent = m.rasgos;
     document.getElementById("ficha-desc").textContent = m.desc;
+    var gal = document.getElementById("ficha-galeria");
+    if (m.galeria && m.galeria.length) {
+      var html = '<div class="movimiento"><p class="media-t">Su galería</p><div class="rejilla">';
+      m.galeria.forEach(function (pieza) {
+        html += "<figure>" + (pieza.video
+          ? '<video src="' + pieza.video + '" poster="' + pieza.poster + '" controls muted playsinline preload="metadata" aria-label="' + m.nombre + ": " + pieza.titulo + '"></video>'
+          : '<img src="' + pieza.foto + '" alt="' + m.nombre + ", " + pieza.titulo + ', pieza de Ítaca Models" loading="lazy">')
+          + '<figcaption><span class="modelo-nombre">' + pieza.titulo + '</span><span class="modelo-rasgos">' + pieza.pie + "</span></figcaption></figure>";
+      });
+      gal.innerHTML = html + "</div></div>";
+    } else { gal.innerHTML = ""; }
     document.getElementById("ficha-wa").textContent = "Quiero a " + m.nombre + " en mi marca →";
     ficha.querySelector(".ficha-cuerpo").scrollTop = 0;
     ficha.hidden = false;
@@ -711,6 +725,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     if (!fichaAbierta) { return; }
     fichaAbierta = false;
     ficha.classList.remove("abierta");
+    Array.prototype.forEach.call(ficha.querySelectorAll("video"), function (v) { v.pause(); });
     window.setTimeout(function () { if (!fichaAbierta) { ficha.hidden = true; } }, reducido ? 0 : 470);
   }
   document.getElementById("rama-media").addEventListener("click", function (e) {
