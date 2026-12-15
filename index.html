@@ -145,12 +145,11 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 .movimiento{margin-top:40px}
 .movimiento .rejilla{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
 .movimiento figure{display:flex;flex-direction:column;min-width:0}
-.movimiento figure:last-child{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
 .movimiento video,.movimiento img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid rgba(199,161,134,.35);display:block;background:#000}
 .movimiento figcaption{margin-top:12px;min-height:56px;text-align:center}
 .movimiento .modelo-nombre{display:block;font-family:"Bodoni Moda",serif;font-weight:600;font-size:19px;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;color:var(--ivory)}
 .movimiento .modelo-rasgos{display:block;margin-top:5px;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--champagne)}
-@media (min-width:640px){.movimiento .rejilla{grid-template-columns:repeat(6,1fr)}.movimiento figure{grid-column:span 2}.movimiento figure:nth-child(4){grid-column:2/span 2}.movimiento figure:last-child{grid-column:4/span 2;width:auto;justify-self:stretch}}
+@media (min-width:640px){.movimiento .rejilla{grid-template-columns:repeat(3,1fr)}}
 
 /* Ficha de modelo sobre la vista de rama */
 #ficha{position:absolute;inset:0;z-index:5;background:var(--obsidian);color:var(--ivory);
@@ -597,6 +596,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
       +'<figure><video src="assets/models-orbita360.mp4" poster="assets/models-orbita360-poster.jpg" controls muted playsinline preload="metadata" aria-label="La cámara gira 360 grados alrededor de Claudia"></video><figcaption><span class="modelo-nombre">Cámara 360°</span><span class="modelo-rasgos">Claudia · Cámara 360°</span></figcaption></figure>'
       +'<figure><video src="assets/models-editorial.mp4" poster="assets/models-claudia-editorial.jpg" controls muted playsinline preload="metadata" aria-label="Pieza editorial de Claudia"></video><figcaption><span class="modelo-nombre">Editorial</span><span class="modelo-rasgos">Pieza en vídeo · Claudia</span></figcaption></figure>'
       +'<figure><img src="assets/models-vestido.jpg" alt="Claudia con vestido elegante, pieza editorial de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Vestido</span><span class="modelo-rasgos">Claudia · Editorial</span></figcaption></figure>'
+      +'<figure><img src="assets/models-espaldas.jpg" alt="Claudia de espaldas mirando a cámara, pieza editorial de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Espaldas</span><span class="modelo-rasgos">Claudia · Editorial</span></figcaption></figure>'
       +'</div></div>',
       servicios: [
         ["Modelos y personajes digitales", "Modelos digitales para tus productos, anuncios y campañas, con una identidad visual constante en cada pieza. Claudia y Giovanni ya hablan por Ítaca; pueden hablar por tu marca."],
