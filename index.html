@@ -34,7 +34,7 @@ button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
   opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s ease}
 #entrar.visible{opacity:1;pointer-events:auto;transform:translate(-50%,0);animation:respira 2.4s ease-in-out infinite}
 #intro{cursor:default}
-.replay[hidden],#descubrir-giovanni[hidden]{display:none}
+.replay[hidden]{display:none}
 @keyframes respira{0%,100%{opacity:.75}50%{opacity:1}}
 body.con-intro,body.con-rama{overflow:hidden}
 
@@ -64,8 +64,6 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:cente
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--champagne);margin-bottom:16px}
 h1,h2.frases{font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(34px,9.5vw,64px);line-height:1.14;letter-spacing:.015em;text-transform:uppercase;max-width:12ch;text-wrap:balance}
 h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
-#giovanni h2.frases{margin-bottom:24px}
-#giovanni .actions{min-height:106px;justify-content:flex-end} /* reserva: el titular no salta al aparecer los botones */
 .actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .screen .btn{height:48px;padding-top:0;padding-bottom:0;background:rgba(15,11,10,.38);backdrop-filter:blur(8px)}
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:15px 24px;white-space:nowrap;transition:transform .25s ease}
@@ -159,6 +157,11 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 #ficha .ficha-wrap{max-width:560px;margin:0 auto}
 #ficha img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;
   border-radius:22px;border:1px solid rgba(199,161,134,.4)}
+#ficha .ficha-video{display:block;width:min(100%,380px);aspect-ratio:9/16;max-height:62svh;object-fit:cover;margin:26px auto 0;border-radius:20px;border:1px solid rgba(199,161,134,.4);background:#000}
+#ficha .ficha-video[hidden]{display:none}
+#ficha .ficha-frase{margin-top:20px;text-align:center;font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(24px,6.4vw,34px);line-height:1.2;letter-spacing:.015em;text-transform:uppercase}
+#ficha .ficha-frase em{font-style:italic;color:var(--champagne)}
+#ficha .ficha-frase[hidden]{display:none}
 #ficha h3{margin-top:28px;font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(36px,10vw,52px);line-height:1.16;letter-spacing:.03em;text-transform:uppercase}
 #ficha .ficha-rasgos{margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne)}
 #ficha .ficha-desc{margin-top:22px;font-size:16.5px;line-height:1.75;color:rgba(241,235,226,.86)}
@@ -220,7 +223,6 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
 #sonido{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));height:46px;padding:0 16px;font-size:11.5px;letter-spacing:.1em}
 .btn{padding:14px 20px;font-size:12px}
 .screen .btn{height:46px;padding:0 18px;font-size:11.5px;letter-spacing:.1em}
-#giovanni .actions{min-height:102px}
 .lineas,.metodo{padding-top:80px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 #rama h2{font-size:clamp(29px,8.4vw,40px)}
 .tarjeta{flex-basis:min(82vw,340px)}
@@ -257,27 +259,12 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     <h1 class="sr-only">Ítaca IA Solutions — Todo empieza con un acento</h1>
     <div class="actions">
       <button class="btn btn-ghost replay" type="button" data-replay="video-claudia" hidden>Escuchar de nuevo</button>
-      <a class="btn btn-ghost" href="#giovanni">Descubrir ↓</a>
+      <a class="btn btn-ghost" href="#lineas">Descubrir ↓</a>
     </div>
   </div>
 </section>
 
-<!-- 2 · Giovanni -->
-<section class="screen" id="giovanni">
-  <video class="bg hablante" id="video-giovanni" src="assets/giovanni-man-itaca.mp4"
-         poster="assets/giovanni-man-itaca-poster.jpg"
-         muted playsinline preload="metadata"
-         aria-label="Giovanni, talento virtual de Ítaca Models, hablando a cámara"></video>
-  <div class="content">
-    <h2 class="frases">Presencia que se <em>recuerda.</em></h2>
-    <div class="actions">
-      <button class="btn btn-ghost replay" type="button" data-replay="video-giovanni" hidden>Escuchar de nuevo</button>
-      <a class="btn btn-ghost" id="descubrir-giovanni" href="#lineas" hidden>Descubrir ↓</a>
-    </div>
-  </div>
-</section>
-
-<!-- 3 · Las cuatro líneas -->
+<!-- 2 · Las cuatro líneas -->
 <section class="lineas" id="lineas">
   <div class="wrap">
     <p class="kicker">Cuatro líneas, una Ítaca</p>
@@ -301,7 +288,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   </div>
 </section>
 
-<!-- 4 · Método -->
+<!-- 3 · Método -->
 <section class="metodo" id="metodo">
   <div class="wrap">
     <p class="kicker">El método Ítaca</p>
@@ -314,7 +301,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   </div>
 </section>
 
-<!-- 5 · Cierre -->
+<!-- 4 · Cierre -->
 <section class="screen cierre" id="contacto">
   <video class="bg" src="assets/real-solutions.mp4" autoplay muted playsinline preload="metadata" aria-hidden="true"></video>
   <div class="content">
@@ -358,6 +345,8 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     <div class="ficha-cuerpo">
       <div class="ficha-wrap">
         <img id="ficha-foto" src="" alt="">
+        <video class="ficha-video" id="ficha-video" controls playsinline preload="metadata" hidden></video>
+        <p class="ficha-frase" id="ficha-frase" hidden></p>
         <h3 id="ficha-nombre"></h3>
         <p class="ficha-rasgos" id="ficha-rasgos"></p>
         <p class="ficha-desc" id="ficha-desc"></p>
@@ -389,8 +378,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   var btnSonido = document.getElementById("sonido");
   var textoSonido = document.getElementById("sonido-texto");
   var claudia = document.getElementById("video-claudia");
-  var giovanni = document.getElementById("video-giovanni");
-  var hablantes = [claudia, giovanni];
+  var hablantes = [claudia];   /* Giovanni ya no abre la web: su vídeo vive en su ficha */
   var visibles = {};           /* id -> bool, según IntersectionObserver */
   var entrado = false;         /* el usuario tocó «Entrar» tras la intro */
   var reproducido = {};        /* id -> true cuando la pieza ya sonó entera (sin bucle) */
@@ -422,7 +410,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   });
 
   /* Solo se reproduce el vídeo visible; al salir de pantalla se pausa.
-     Claudia y Giovanni suenan UNA sola vez, sin bucle. */
+     Claudia suena UNA sola vez, sin bucle. */
   var fondo = document.querySelector(".cierre video.bg");
   var todos = hablantes.concat([fondo]);
   function puedeSonar(v) {
@@ -431,7 +419,6 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   }
   if (reducido) {
     todos.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
-    document.getElementById("descubrir-giovanni").hidden = false;
   } else if ("IntersectionObserver" in window) {
     var ojo = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
@@ -445,7 +432,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   }
   fondo.addEventListener("ended", function () { reproducido.fondo = true; });
 
-  /* ===== Flujo sin bucle: intro → Entrar → Claudia → Giovanni → lo que hacemos ===== */
+  /* ===== Flujo sin bucle: intro → Entrar → Claudia → lo que hacemos ===== */
   var autoAvance = !reducido;   /* se cancela si el usuario toma el control */
   function cancelarAutoAvance() { autoAvance = false; }
   ["wheel", "touchmove"].forEach(function (ev) {
@@ -469,30 +456,14 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     botonRepetir(claudia).hidden = false;
     if (claudiaPrimeraVez && autoAvance) {
       claudiaPrimeraVez = false;
-      document.getElementById("giovanni").scrollIntoView({ behavior: "smooth" });
-      /* Giovanni arranca al hacerse visible (observer) o ya, si ya lo está */
-      window.setTimeout(function () {
-        if (!reproducido[giovanni.id]) { giovanni.play().catch(function () {}); }
-      }, 900);
-    } else {
-      claudiaPrimeraVez = false;
-    }
-  });
-  var giovanniPrimeraVez = true;
-  giovanni.addEventListener("ended", function () {
-    reproducido[giovanni.id] = true;     /* sin bucle */
-    botonRepetir(giovanni).hidden = false;
-    document.getElementById("descubrir-giovanni").hidden = false;
-    if (giovanniPrimeraVez && autoAvance) {
-      giovanniPrimeraVez = false;
-      /* breve pausa para que se lea el titular; si el usuario toca, se cancela */
+      /* breve pausa; si el usuario toma el control, el auto-avance se cancela */
       window.setTimeout(function () {
         if (autoAvance) {
           document.getElementById("lineas").scrollIntoView({ behavior: "smooth" });
         }
-      }, 700);
+      }, 500);
     } else {
-      giovanniPrimeraVez = false;
+      claudiaPrimeraVez = false;
     }
   });
   document.querySelectorAll("[data-replay]").forEach(function (btn) {
@@ -666,6 +637,8 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     { nombre: "Elena", rasgos: "Fresca · Sofisticada · Cercana", foto: "assets/modelo-elena.jpg",
       desc: "Elena tiene la luz mediterránea en la mirada: frescura con sofisticación, sin distancia. Transmite bienestar y buen gusto, esa calma de las cosas bien hechas. Encaja en lifestyle, turismo, hogar y alimentación premium, y en marcas que quieren elegancia amable para un público amplio." },
     { nombre: "Giovanni", rasgos: "Sólido · Cercano · Auténtico", foto: "assets/modelo-giovanni.jpg",
+      video: "assets/giovanni-man-itaca.mp4", poster: "assets/giovanni-man-itaca-poster.jpg",
+      frase: "Presencia que se <em>recuerda.</em>",
       desc: "Giovanni, italo-español, entre los 35 y los 40, viste el traje sin rigidez: solidez con trato cercano. Transmite seguridad y palabra dada, la presencia de quien responde por lo que promete. Es ideal para inmobiliaria de lujo, hoteles, moda masculina y servicios que venden confianza, también como embajador de marca." },
     { nombre: "David", rasgos: "Atractivo · Versátil · Urbano", foto: "assets/modelo-david.jpg",
       desc: "David es presencia contemporánea en estado puro: atractivo, actitud y un punto urbano que conecta al instante. Transmite energía y estilo propio, sin esfuerzo aparente. Encaja en streetwear, deporte, tecnología y marcas jóvenes que buscan una imagen actual y con personalidad." },
@@ -686,6 +659,22 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     document.getElementById("ficha-rasgos").textContent = m.rasgos;
     document.getElementById("ficha-desc").textContent = m.desc;
     document.getElementById("ficha-wa").textContent = "Quiero a " + m.nombre + " en mi marca →";
+    var video = document.getElementById("ficha-video");
+    video.pause();
+    if (m.video) {
+      video.src = m.video;
+      video.poster = m.poster || "";
+      video.setAttribute("aria-label", m.nombre + ", talento virtual de Ítaca Models, hablando a cámara");
+      video.hidden = false;
+    } else {
+      video.removeAttribute("src");
+      video.removeAttribute("poster");
+      video.hidden = true;
+      video.load();
+    }
+    var frase = document.getElementById("ficha-frase");
+    if (m.frase) { frase.innerHTML = m.frase; frase.hidden = false; }
+    else { frase.innerHTML = ""; frase.hidden = true; }
     ficha.querySelector(".ficha-cuerpo").scrollTop = 0;
     ficha.hidden = false;
     void ficha.offsetHeight;
@@ -696,6 +685,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   function cerrarFicha() {
     if (!fichaAbierta) { return; }
     fichaAbierta = false;
+    document.getElementById("ficha-video").pause();
     ficha.classList.remove("abierta");
     window.setTimeout(function () { if (!fichaAbierta) { ficha.hidden = true; } }, reducido ? 0 : 470);
   }
