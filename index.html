@@ -141,6 +141,15 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 .galeria.casting .modelo-btn{display:block;width:100%;text-align:center;color:inherit}
 .galeria.casting .modelo-btn:active img{transform:scale(.985)}
 .galeria.casting img{transition:transform .25s ease}
+/* Vídeos de Models bajo la galería */
+.movimiento{margin-top:40px}
+.movimiento .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.movimiento figure:last-child{grid-column:1/-1;width:calc(50% - 7px);margin:0 auto}
+.movimiento video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid rgba(199,161,134,.35);display:block;background:#000}
+.movimiento figcaption{margin-top:12px;text-align:center}
+.movimiento .modelo-nombre{display:block;font-family:"Bodoni Moda",serif;font-weight:600;font-size:19px;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;color:var(--ivory)}
+.movimiento .modelo-rasgos{display:block;margin-top:5px;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--champagne)}
+@media (min-width:640px){.movimiento .rejilla{grid-template-columns:1fr 1fr 1fr}.movimiento figure:last-child{grid-column:auto;width:auto}}
 
 /* Ficha de modelo sobre la vista de rama */
 #ficha{position:absolute;inset:0;z-index:5;background:var(--obsidian);color:var(--ivory);
@@ -580,10 +589,12 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"5\" aria-haspopup=\"dialog\"><img src="assets/modelo-david.jpg" alt="David, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">David</span><span class="modelo-rasgos">Atractivo · Versátil · Urbano</span></figcaption></button></figure>'
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"6\" aria-haspopup=\"dialog\"><img src="assets/modelo-rafael.jpg" alt="Rafael, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Rafael</span><span class="modelo-rasgos">Natural · Elegante · Contemporáneo</span></figcaption></button></figure>'
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"7\" aria-haspopup=\"dialog\"><img src="assets/modelo-mateo.jpg" alt="Mateo, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Mateo</span><span class="modelo-rasgos">Espontáneo · Aventurero · Solar</span></figcaption></button></figure>'
+      +'</div><p class="pie">Toca un modelo para ver su ficha.</p>'
+      +'<div class="movimiento"><p class="media-t">En movimiento</p><div class="rejilla">'
       +'<figure><video src="assets/models-presentacion.mp4" poster="assets/models-presentacion-poster.jpg" controls muted playsinline preload="metadata" aria-label="Claudia presentando un producto de moda"></video><figcaption><span class="modelo-nombre">Presentación</span><span class="modelo-rasgos">Claudia · Presentación de producto</span></figcaption></figure>'
       +'<figure><video src="assets/models-giro360.mp4" poster="assets/models-giro360-poster.jpg" controls muted playsinline preload="metadata" aria-label="Claudia girando 360 grados"></video><figcaption><span class="modelo-nombre">Giro 360°</span><span class="modelo-rasgos">Claudia · Vista completa</span></figcaption></figure>'
       +'<figure><video src="assets/models-editorial.mp4" poster="assets/models-claudia-editorial.jpg" controls muted playsinline preload="metadata" aria-label="Pieza editorial de Claudia"></video><figcaption><span class="modelo-nombre">Editorial</span><span class="modelo-rasgos">Pieza en vídeo · Claudia</span></figcaption></figure>'
-      +'</div><p class="pie">Toca un modelo para ver su ficha.</p>',
+      +'</div></div>',
       servicios: [
         ["Modelos y personajes digitales", "Modelos digitales para tus productos, anuncios y campañas, con una identidad visual constante en cada pieza. Claudia y Giovanni ya hablan por Ítaca; pueden hablar por tu marca."],
         ["Campañas y contenido de marca", "Imágenes y vídeos para publicidad, moda, redes y comunicación, en los formatos que necesite cada canal: vertical para redes, horizontal para web y presentaciones."],
