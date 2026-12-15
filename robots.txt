@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://itaca.jralmiron.com/sitemap.xml
