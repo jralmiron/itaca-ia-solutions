@@ -157,11 +157,19 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 #ficha .ficha-wrap{max-width:560px;margin:0 auto}
 #ficha img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;
   border-radius:22px;border:1px solid rgba(199,161,134,.4)}
-#ficha .ficha-video{display:block;width:min(100%,380px);aspect-ratio:9/16;max-height:62svh;object-fit:cover;margin:26px auto 0;border-radius:20px;border:1px solid rgba(199,161,134,.4);background:#000}
-#ficha .ficha-video[hidden]{display:none}
-#ficha .ficha-frase{margin-top:20px;text-align:center;font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(24px,6.4vw,34px);line-height:1.2;letter-spacing:.015em;text-transform:uppercase}
-#ficha .ficha-frase em{font-style:italic;color:var(--champagne)}
-#ficha .ficha-frase[hidden]{display:none}
+/* Intro de Ítaca Models: Giovanni a pantalla completa al entrar en la rama */
+#models-intro{position:absolute;inset:0;z-index:4;background:var(--obsidian);overflow:hidden;visibility:hidden;opacity:0;transition:opacity .5s ease}
+#models-intro.abierta{visibility:visible;opacity:1}
+#models-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+#models-intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(15,11,10,.85) 0%,rgba(15,11,10,.25) 42%,rgba(15,11,10,0) 62%),linear-gradient(to bottom,rgba(15,11,10,.38) 0%,rgba(15,11,10,0) 22%)}
+#models-intro .intro-content{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom))}
+#models-intro .intro-frase{font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(30px,9vw,54px);line-height:1.16;letter-spacing:.015em;text-transform:uppercase;max-width:12ch;text-wrap:balance;margin-bottom:22px}
+#models-intro .intro-frase em{font-style:italic;color:var(--champagne)}
+#models-intro .intro-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#models-intro .btn{height:48px;padding-top:0;padding-bottom:0;background:rgba(15,11,10,.45);backdrop-filter:blur(8px)}
+#models-intro .intro-sonido{display:inline-flex;align-items:center;gap:9px}
+#models-intro .intro-sonido .dot{width:7px;height:7px;border-radius:50%;background:rgba(241,235,226,.4);flex:none}
+#models-intro .intro-sonido.activo .dot{background:var(--champagne)}
 #ficha h3{margin-top:28px;font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(36px,10vw,52px);line-height:1.16;letter-spacing:.03em;text-transform:uppercase}
 #ficha .ficha-rasgos{margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne)}
 #ficha .ficha-desc{margin-top:22px;font-size:16.5px;line-height:1.75;color:rgba(241,235,226,.86)}
@@ -336,6 +344,19 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     <div class="puntos" id="puntos" aria-hidden="true"></div>
     <div class="cta"><a href="https://wa.me/34749085913" target="_blank" rel="noopener">Hablar con Ítaca →</a></div>
   </div>
+  <!-- Intro de Ítaca Models: Giovanni habla una vez y baja solo a la galería -->
+  <div id="models-intro" role="dialog" aria-modal="true" aria-label="Giovanni presenta Ítaca Models" hidden>
+    <video id="video-giovanni" src="assets/giovanni-man-itaca.mp4" poster="assets/giovanni-man-itaca-poster.jpg"
+           muted playsinline preload="metadata" aria-label="Giovanni, talento virtual de Ítaca Models, hablando a cámara"></video>
+    <div class="intro-content">
+      <p class="intro-frase">Presencia que se <em>recuerda.</em></p>
+      <div class="intro-actions">
+        <button class="btn btn-ghost" id="models-saltar" type="button">Saltar ↓</button>
+        <button class="btn btn-ghost intro-sonido" id="models-sonido" type="button" aria-pressed="false">
+          <span class="dot"></span><span id="models-sonido-texto">Sonido</span></button>
+      </div>
+    </div>
+  </div>
   <!-- Ficha de modelo: se abre al tocar un retrato del casting -->
   <div id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nombre" hidden>
     <div class="barra">
@@ -345,8 +366,6 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     <div class="ficha-cuerpo">
       <div class="ficha-wrap">
         <img id="ficha-foto" src="" alt="">
-        <video class="ficha-video" id="ficha-video" controls playsinline preload="metadata" hidden></video>
-        <p class="ficha-frase" id="ficha-frase" hidden></p>
         <h3 id="ficha-nombre"></h3>
         <p class="ficha-rasgos" id="ficha-rasgos"></p>
         <p class="ficha-desc" id="ficha-desc"></p>
@@ -378,7 +397,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   var btnSonido = document.getElementById("sonido");
   var textoSonido = document.getElementById("sonido-texto");
   var claudia = document.getElementById("video-claudia");
-  var hablantes = [claudia];   /* Giovanni ya no abre la web: su vídeo vive en su ficha */
+  var hablantes = [claudia];   /* Giovanni no abre la web: presenta Ítaca Models al entrar en la rama */
   var visibles = {};           /* id -> bool, según IntersectionObserver */
   var entrado = false;         /* el usuario tocó «Entrar» tras la intro */
   var reproducido = {};        /* id -> true cuando la pieza ya sonó entera (sin bucle) */
@@ -637,8 +656,6 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     { nombre: "Elena", rasgos: "Fresca · Sofisticada · Cercana", foto: "assets/modelo-elena.jpg",
       desc: "Elena tiene la luz mediterránea en la mirada: frescura con sofisticación, sin distancia. Transmite bienestar y buen gusto, esa calma de las cosas bien hechas. Encaja en lifestyle, turismo, hogar y alimentación premium, y en marcas que quieren elegancia amable para un público amplio." },
     { nombre: "Giovanni", rasgos: "Sólido · Cercano · Auténtico", foto: "assets/modelo-giovanni.jpg",
-      video: "assets/giovanni-man-itaca.mp4", poster: "assets/giovanni-man-itaca-poster.jpg",
-      frase: "Presencia que se <em>recuerda.</em>",
       desc: "Giovanni, italo-español, entre los 35 y los 40, viste el traje sin rigidez: solidez con trato cercano. Transmite seguridad y palabra dada, la presencia de quien responde por lo que promete. Es ideal para inmobiliaria de lujo, hoteles, moda masculina y servicios que venden confianza, también como embajador de marca." },
     { nombre: "David", rasgos: "Atractivo · Versátil · Urbano", foto: "assets/modelo-david.jpg",
       desc: "David es presencia contemporánea en estado puro: atractivo, actitud y un punto urbano que conecta al instante. Transmite energía y estilo propio, sin esfuerzo aparente. Encaja en streetwear, deporte, tecnología y marcas jóvenes que buscan una imagen actual y con personalidad." },
@@ -659,22 +676,6 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     document.getElementById("ficha-rasgos").textContent = m.rasgos;
     document.getElementById("ficha-desc").textContent = m.desc;
     document.getElementById("ficha-wa").textContent = "Quiero a " + m.nombre + " en mi marca →";
-    var video = document.getElementById("ficha-video");
-    video.pause();
-    if (m.video) {
-      video.src = m.video;
-      video.poster = m.poster || "";
-      video.setAttribute("aria-label", m.nombre + ", talento virtual de Ítaca Models, hablando a cámara");
-      video.hidden = false;
-    } else {
-      video.removeAttribute("src");
-      video.removeAttribute("poster");
-      video.hidden = true;
-      video.load();
-    }
-    var frase = document.getElementById("ficha-frase");
-    if (m.frase) { frase.innerHTML = m.frase; frase.hidden = false; }
-    else { frase.innerHTML = ""; frase.hidden = true; }
     ficha.querySelector(".ficha-cuerpo").scrollTop = 0;
     ficha.hidden = false;
     void ficha.offsetHeight;
@@ -685,7 +686,6 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   function cerrarFicha() {
     if (!fichaAbierta) { return; }
     fichaAbierta = false;
-    document.getElementById("ficha-video").pause();
     ficha.classList.remove("abierta");
     window.setTimeout(function () { if (!fichaAbierta) { ficha.hidden = true; } }, reducido ? 0 : 470);
   }
@@ -746,6 +746,86 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   document.getElementById("volver360").addEventListener("click", cerrarVisor360);
   document.getElementById("volver-casting").addEventListener("click", cerrarFicha);
 
+
+  /* ===== Intro de Ítaca Models: Giovanni una vez, luego baja a la galería ===== */
+  var modelsIntro = document.getElementById("models-intro");
+  var giovanni = document.getElementById("video-giovanni");
+  var btnModelsSonido = document.getElementById("models-sonido");
+  var textoModelsSonido = document.getElementById("models-sonido-texto");
+  var modelsIntroAbierta = false;
+  var modelsAutoAvance = false;
+  var modelsTimer = null;
+  function pintarModelsSonido() {
+    var activo = !giovanni.muted;
+    btnModelsSonido.classList.toggle("activo", activo);
+    btnModelsSonido.setAttribute("aria-pressed", activo ? "true" : "false");
+    textoModelsSonido.textContent = activo ? "Silenciar" : "Sonido";
+  }
+  function bajarAGaleria() {
+    var media = document.getElementById("rama-media");
+    var destino = cuerpo.scrollTop + media.getBoundingClientRect().top
+                - cuerpo.getBoundingClientRect().top - 8;
+    cuerpo.scrollTo({ top: Math.max(destino, 0), behavior: reducido ? "auto" : "smooth" });
+  }
+  function cerrarModelsIntro(bajar) {
+    if (!modelsIntroAbierta) { return; }
+    modelsIntroAbierta = false;
+    modelsAutoAvance = false;
+    if (modelsTimer) { window.clearTimeout(modelsTimer); modelsTimer = null; }
+    giovanni.pause();
+    modelsIntro.classList.remove("abierta");
+    window.setTimeout(function () {
+      if (!modelsIntroAbierta) { modelsIntro.hidden = true; }
+    }, reducido ? 0 : 520);
+    if (bajar) { bajarAGaleria(); }
+  }
+  function abrirModelsIntro() {
+    modelsIntroAbierta = true;
+    modelsAutoAvance = !reducido;
+    modelsIntro.hidden = false;
+    void modelsIntro.offsetHeight;
+    modelsIntro.classList.add("abierta");
+    giovanni.currentTime = 0;
+    /* El toque en la rama ya es un gesto: suena salvo que el usuario silenciara */
+    giovanni.muted = silenciado;
+    pintarModelsSonido();
+    giovanni.play().catch(function () {
+      giovanni.muted = true;      /* si el navegador lo bloquea, mudo y botón Sonido */
+      pintarModelsSonido();
+      giovanni.play().catch(function () {});
+    });
+    document.getElementById("models-saltar").focus({ preventScroll: true });
+  }
+  giovanni.addEventListener("ended", function () {
+    if (!modelsIntroAbierta) { return; }
+    if (modelsAutoAvance) {
+      modelsTimer = window.setTimeout(function () {
+        if (modelsIntroAbierta && modelsAutoAvance) { cerrarModelsIntro(true); }
+      }, 500);
+    }
+  });
+  /* Scroll manual sobre la intro cancela el auto-avance (queda Saltar) */
+  ["wheel", "touchmove"].forEach(function (ev) {
+    modelsIntro.addEventListener(ev, function () { modelsAutoAvance = false; }, { passive: true });
+  });
+  document.getElementById("models-saltar").addEventListener("click", function () {
+    cerrarModelsIntro(true);
+  });
+  btnModelsSonido.addEventListener("click", function () {
+    if (giovanni.muted) {
+      desbloquearAudio();
+      silenciado = false;
+      giovanni.muted = false;
+      aplicarSonido();
+      if (giovanni.paused && !giovanni.ended) { giovanni.play().catch(function () {}); }
+    } else {
+      silenciado = true;
+      giovanni.muted = true;
+      aplicarSonido();
+    }
+    pintarModelsSonido();
+  });
+
   function abrirRama(clave, desdeHistorial) {
     var r = RAMAS[clave];
     if (!r) { return; }
@@ -789,11 +869,14 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
     ultimoT = 0;
     pausaHasta = performance.now() + 1200; /* deja leer la primera tarjeta */
     requestAnimationFrame(pasoCarrusel);
+    if (clave === "models") { abrirModelsIntro(); }
+    else if (modelsIntroAbierta) { cerrarModelsIntro(false); }
   }
 
   function cerrarRama(desdeHistorial) {
     if (!ramaAbierta) { return; }
     cerrarVisor360();
+    cerrarModelsIntro(false);
     cerrarFicha();
     ramaAbierta = null;
     carruselActivo = false;
@@ -823,6 +906,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   window.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") { return; }
     if (visor360Abierto) { cerrarVisor360(); }
+    else if (modelsIntroAbierta) { cerrarModelsIntro(true); }
     else if (fichaAbierta) { cerrarFicha(); }
     else if (ramaAbierta) { cerrarRama(false); }
   });
