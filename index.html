@@ -165,7 +165,28 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 #ficha .ficha-cta{margin-top:34px}
 #ficha .ficha-cta a{display:inline-flex;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
   border:1px solid rgba(199,161,134,.8);border-radius:999px;padding:16px 28px;color:var(--ivory)}
-#rama .media>img{width:100%;border-radius:20px;border:1px solid rgba(199,161,134,.35);display:block}
+#rama .media>img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 22%;border-radius:20px;border:1px solid rgba(199,161,134,.35);display:block}
+.tour-btn{display:block;width:100%;text-align:center;color:inherit}
+.tour-btn .tour-img{position:relative;display:block}
+.tour-btn img{transition:transform .25s ease}
+.tour-btn:active img{transform:scale(.985)}
+.tour-badge{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;
+  font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);
+  background:rgba(15,11,10,.62);border:1px solid rgba(241,235,226,.65);border-radius:999px;padding:10px 18px;backdrop-filter:blur(6px)}
+/* Visor inmersivo 360 (A-Frame) sobre la vista de rama */
+#visor360{position:absolute;inset:0;z-index:6;background:#000;visibility:hidden;opacity:0;transition:opacity .4s ease}
+#visor360.abierto{visibility:visible;opacity:1}
+#visor360 a-scene{position:absolute;inset:0}
+#visor360 .barra360{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:calc(16px + env(safe-area-inset-top)) var(--pad) 8px;pointer-events:none}
+#volver360{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--obsidian);background:var(--ivory);border-radius:999px;padding:15px 26px}
+#volver360:active{transform:scale(.97)}
+#visor360 .titulo360{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory);
+  text-shadow:0 1px 12px rgba(0,0,0,.7);text-align:right}
+#visor360 .ayuda360{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;
+  white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory);
+  background:rgba(15,11,10,.55);border:1px solid rgba(241,235,226,.5);border-radius:999px;padding:11px 20px;backdrop-filter:blur(6px);pointer-events:none}
 
 /* Método */
 .metodo{background:var(--obsidian);color:var(--ivory);padding:92px var(--pad) calc(96px + env(safe-area-inset-bottom))}
@@ -343,6 +364,15 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
         <p class="ficha-cta"><a id="ficha-wa" href="https://wa.me/34749085913" target="_blank" rel="noopener">Hablar con Ítaca →</a></p>
       </div>
     </div>
+  </div>
+  <!-- Visor inmersivo 360: se abre al tocar un ejemplo de 360Tour -->
+  <div id="visor360" role="dialog" aria-modal="true" aria-label="Visor inmersivo 360" hidden>
+    <div id="visor360-escena"></div>
+    <div class="barra360">
+      <button id="volver360" type="button">← Volver</button>
+      <span class="titulo360" id="visor360-titulo"></span>
+    </div>
+    <p class="ayuda360">Arrastra o mueve el móvil</p>
   </div>
 </div>
 
@@ -524,7 +554,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
       nombre: "Ítaca <span>IA Solutions</span>",
       frase: "Automatiza tareas y gana tiempo.",
       descripcion: "Simplificamos procesos mediante automatización e inteligencia artificial aplicada a tu negocio. Menos tareas manuales y procesos más ágiles: analizamos tu situación y proponemos un trabajo con objetivos concretos, presupuesto definido y entregables verificables.",
-      media:'<p class="media-t">La marca</p><img src="assets/ia-triptico.jpg" alt="Giovanni, Claudia y ambos en el lobby de Ítaca" loading="lazy"><p class="pie">Giovanni y Claudia, la presencia de Ítaca.</p>',
+      media:'<p class="media-t">La marca</p><img src="assets/ia-marca.jpg" alt="Giovanni y Claudia en el lobby de Ítaca" loading="lazy"><p class="pie">Giovanni y Claudia, el equipo que da la cara por Ítaca.</p>',
       servicios: [
         ["Automatización de procesos", "Automatizamos tareas, documentos, avisos y flujos de trabajo. El sistema recibe solicitudes desde formularios o correo, clasifica y prepara la información, y entrega el resultado validado cuando procede. Menos gestión manual, más tiempo para tu negocio."],
         ["Asistentes y agentes de IA", "Asistentes para consultas, atención y acceso a información, hechos a medida de tu proceso. Responden con tus datos y tus reglas, y derivan a una persona cuando hace falta."],
@@ -560,6 +590,8 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"5\" aria-haspopup=\"dialog\"><img src="assets/modelo-david.jpg" alt="David, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">David</span><span class="modelo-rasgos">Atractivo · Versátil · Urbano</span></figcaption></button></figure>'
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"6\" aria-haspopup=\"dialog\"><img src="assets/modelo-rafael.jpg" alt="Rafael, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Rafael</span><span class="modelo-rasgos">Natural · Elegante · Contemporáneo</span></figcaption></button></figure>'
       +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"7\" aria-haspopup=\"dialog\"><img src="assets/modelo-mateo.jpg" alt="Mateo, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Mateo</span><span class="modelo-rasgos">Espontáneo · Aventurero · Solar</span></figcaption></button></figure>'
+      +'<figure><video src="assets/models-presentacion.mp4" poster="assets/models-presentacion-poster.jpg" controls muted playsinline preload="metadata" aria-label="Claudia presentando un producto de moda"></video><figcaption><span class="modelo-nombre">Presentación</span><span class="modelo-rasgos">Claudia · Presentación de producto</span></figcaption></figure>'
+      +'<figure><video src="assets/models-giro360.mp4" poster="assets/models-giro360-poster.jpg" controls muted playsinline preload="metadata" aria-label="Claudia girando 360 grados"></video><figcaption><span class="modelo-nombre">Giro 360°</span><span class="modelo-rasgos">Claudia · Vista completa</span></figcaption></figure>'
       +'<figure><video src="assets/models-editorial.mp4" poster="assets/models-claudia-editorial.jpg" controls muted playsinline preload="metadata" aria-label="Pieza editorial de Claudia"></video><figcaption><span class="modelo-nombre">Editorial</span><span class="modelo-rasgos">Pieza en vídeo · Claudia</span></figcaption></figure>'
       +'</div><p class="pie">Toca un modelo para ver su ficha.</p>',
       servicios: [
@@ -573,11 +605,10 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
       nombre: "Ítaca <span>360Tour</span>",
       frase: "Acerca tus espacios a tus clientes.",
       descripcion: "Visitas 360° para inmobiliarias, alojamientos, bodegas, destinos turísticos y otros espacios. Tus clientes exploran el lugar antes de desplazarse, y tú recibes un enlace listo para compartir e integrar en tu web.",
-      media:'<p class="media-t">Ejemplo · Vélez-Málaga</p><div class="galeria ancha">'
-      +'<figure><img src="assets/tour-fortaleza.jpg" alt="Fortaleza de Vélez-Málaga" loading="lazy"><figcaption>La Fortaleza</figcaption></figure>'
-      +'<figure><img src="assets/tour-torre-del-mar.jpg" alt="Torre del Mar" loading="lazy"><figcaption>Torre del Mar</figcaption></figure>'
-      +'<figure><img src="assets/tour-iglesia.jpg" alt="Santa María de Vélez-Málaga" loading="lazy"><figcaption>Santa María</figcaption></figure>'
-      +'</div><p class="pie">Puntos de interés de nuestra oficina de turismo virtual.</p>',
+      media:'<p class="media-t">Ejemplos inmersivos · Toca y mira alrededor</p><div class="galeria ancha">'
+      +'<figure><button type="button" class="tour-btn" data-tour360="assets/tour360-lago.jpg" data-tour360-titulo="Ejemplo inmersivo · Lago" aria-haspopup="dialog"><span class="tour-img"><img src="assets/tour360-lago-thumb.jpg" alt="Ejemplo inmersivo 360 de un lago al atardecer" loading="lazy"><span class="tour-badge">Entrar en 360°</span></span><figcaption>Ejemplo inmersivo · Lago</figcaption></button></figure>'
+      +'<figure><button type="button" class="tour-btn" data-tour360="assets/tour360-isla.jpg" data-tour360-titulo="Ejemplo inmersivo · Isla" aria-haspopup="dialog"><span class="tour-img"><img src="assets/tour360-isla-thumb.jpg" alt="Ejemplo inmersivo 360 de una isla paradisíaca" loading="lazy"><span class="tour-badge">Entrar en 360°</span></span><figcaption>Ejemplo inmersivo · Isla</figcaption></button></figure>'
+      +'</div><p class="pie">Ejemplos creados para enseñar la experiencia. Tu espacio, fotografiado así.</p>',
       servicios: [
         ["Visitas virtuales interactivas", "Tus clientes recorren el espacio antes de visitarlo, a su ritmo y desde cualquier dispositivo. Ideal para inmuebles, alojamientos y salas de eventos."],
         ["Experiencias turísticas digitales", "Rutas, audioguías y oficinas virtuales para descubrir destinos: información disponible también cuando la oficina física está cerrada."],
@@ -670,8 +701,59 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   }
   document.getElementById("rama-media").addEventListener("click", function (e) {
     var btn = e.target.closest ? e.target.closest("[data-modelo]") : null;
-    if (btn) { abrirFicha(parseInt(btn.getAttribute("data-modelo"), 10)); }
+    if (btn) { abrirFicha(parseInt(btn.getAttribute("data-modelo"), 10)); return; }
+    var tour = e.target.closest ? e.target.closest("[data-tour360]") : null;
+    if (tour) { abrirVisor360(tour.getAttribute("data-tour360"), tour.getAttribute("data-tour360-titulo")); }
   });
+
+  /* ===== Visor inmersivo 360 con A-Frame (carga diferida) ===== */
+  var visor360 = document.getElementById("visor360");
+  var visor360Abierto = false;
+  var aframeCargando = null;
+  function cargarAFrame() {
+    if (window.AFRAME) { return Promise.resolve(); }
+    if (!aframeCargando) {
+      aframeCargando = new Promise(function (resolve, reject) {
+        var sc = document.createElement("script");
+        sc.src = "https://aframe.io/releases/1.7.0/aframe.min.js";
+        sc.onload = resolve;
+        sc.onerror = function () { aframeCargando = null; reject(new Error("aframe")); };
+        document.head.appendChild(sc);
+      });
+    }
+    return aframeCargando;
+  }
+  function abrirVisor360(src, titulo) {
+    document.getElementById("visor360-titulo").textContent = titulo || "";
+    visor360.hidden = false;
+    void visor360.offsetHeight;
+    visor360.classList.add("abierto");
+    visor360Abierto = true;
+    document.getElementById("volver360").focus({ preventScroll: true });
+    cargarAFrame().then(function () {
+      if (!visor360Abierto) { return; }
+      document.getElementById("visor360-escena").innerHTML =
+        '<a-scene embedded vr-mode-ui="enabled: false" loading-screen="enabled: false" renderer="antialias: true">'
+        + '<a-sky src="' + src + '" rotation="0 -90 0"></a-sky>'
+        + '<a-entity camera look-controls="reverseMouseDrag: true"></a-entity>'
+        + '</a-scene>';
+    }).catch(function () {
+      document.getElementById("visor360-escena").innerHTML =
+        '<img src="' + src + '" alt="" style="width:100%;height:100%;object-fit:cover">';
+    });
+  }
+  function cerrarVisor360() {
+    if (!visor360Abierto) { return; }
+    visor360Abierto = false;
+    visor360.classList.remove("abierto");
+    window.setTimeout(function () {
+      if (!visor360Abierto) {
+        visor360.hidden = true;
+        document.getElementById("visor360-escena").innerHTML = "";
+      }
+    }, reducido ? 0 : 420);
+  }
+  document.getElementById("volver360").addEventListener("click", cerrarVisor360);
   document.getElementById("volver-casting").addEventListener("click", cerrarFicha);
 
   function abrirRama(clave, desdeHistorial) {
@@ -721,6 +803,7 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
 
   function cerrarRama(desdeHistorial) {
     if (!ramaAbierta) { return; }
+    cerrarVisor360();
     cerrarFicha();
     ramaAbierta = null;
     carruselActivo = false;
@@ -749,7 +832,8 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   });
   window.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") { return; }
-    if (fichaAbierta) { cerrarFicha(); }
+    if (visor360Abierto) { cerrarVisor360(); }
+    else if (fichaAbierta) { cerrarFicha(); }
     else if (ramaAbierta) { cerrarRama(false); }
   });
 })();
