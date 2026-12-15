@@ -44,10 +44,10 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:cente
 .wa-top{flex:none;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:9px 16px}
 
 /* Botón global de sonido */
-#sonido{position:fixed;right:var(--pad);bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;
+#sonido{position:fixed;right:var(--pad);bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;height:48px;
   display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ivory);background:rgba(15,11,10,.55);border:1px solid rgba(241,235,226,.55);border-radius:999px;
-  padding:13px 20px;backdrop-filter:blur(8px)}
+  padding:0 20px;backdrop-filter:blur(8px)}
 #sonido .dot{width:7px;height:7px;border-radius:50%;background:rgba(241,235,226,.4);flex:none}
 #sonido.activo .dot{background:var(--champagne)}
 #sonido.invita{animation:respira 1.8s ease-in-out infinite;border-color:var(--champagne)}
@@ -58,11 +58,13 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:cente
 .screen::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top,rgba(15,11,10,.82) 0%,rgba(15,11,10,.25) 42%,rgba(15,11,10,0) 62%),
              linear-gradient(to bottom,rgba(15,11,10,.38) 0%,rgba(15,11,10,0) 22%)}
-.screen .content{position:relative;z-index:2;padding:0 var(--pad) calc(96px + env(safe-area-inset-bottom));max-width:720px}
+.screen .content{position:relative;z-index:2;padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom));max-width:720px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--champagne);margin-bottom:16px}
 h1,h2.frases{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(38px,10.5vw,72px);line-height:1.06;max-width:11ch;text-wrap:balance}
 h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.screen .btn{height:48px;padding-top:0;padding-bottom:0;background:rgba(15,11,10,.38);backdrop-filter:blur(8px)}
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:15px 24px;white-space:nowrap;transition:transform .25s ease}
 .btn:active{transform:scale(.97)}
 .btn-ghost{border:1px solid rgba(241,235,226,.65);color:var(--ivory)}
@@ -190,14 +192,15 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
 header{padding:14px var(--pad);gap:10px}.logo{font-size:16px;letter-spacing:.28em}.wa-top{font-size:11px;padding:8px 13px}
 .eyebrow{letter-spacing:.26em;font-size:10.5px}
 h1,h2.frases{font-size:clamp(34px,10vw,44px)}
-.screen .content{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
-#sonido{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));padding:12px 17px}
+.screen .content{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+#sonido{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));height:46px;padding:0 16px;font-size:11.5px;letter-spacing:.1em}
 .btn{padding:14px 20px;font-size:12px}
+.screen .btn{height:46px;padding:0 18px;font-size:11.5px;letter-spacing:.1em}
 .lineas,.metodo{padding-top:84px;padding-bottom:64px}
 #rama h2{font-size:clamp(32px,9vw,44px)}
 .tarjeta{flex-basis:min(82vw,340px)}
 }
-@media (min-width:900px){:root{--pad:56px}.screen .content{padding-bottom:120px}.linea .frase{font-size:16px}}
+@media (min-width:900px){:root{--pad:56px}.linea .frase{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -225,8 +228,7 @@ h1,h2.frases{font-size:clamp(34px,10vw,44px)}
          muted playsinline preload="auto"
          aria-label="Claudia, talento virtual de Ítaca Models, hablando a cámara"></video>
   <div class="content">
-    <p class="eyebrow">Ítaca IA Solutions · Málaga</p>
-    <h1>Todo empieza con un <em>acento.</em></h1>
+    <h1 class="sr-only">Ítaca IA Solutions — Todo empieza con un acento</h1>
     <div class="actions">
       <button class="btn btn-ghost replay" type="button" data-replay="video-claudia" hidden>Escuchar de nuevo</button>
       <a class="btn btn-ghost" href="#giovanni">Descubrir ↓</a>
@@ -241,11 +243,9 @@ h1,h2.frases{font-size:clamp(34px,10vw,44px)}
          muted playsinline preload="metadata"
          aria-label="Giovanni, talento virtual de Ítaca Models, hablando a cámara"></video>
   <div class="content">
-    <p class="eyebrow">Giovanni · Ítaca Models</p>
-    <h2 class="frases">Presencia que se <em>recuerda.</em></h2>
     <div class="actions">
       <button class="btn btn-ghost replay" type="button" data-replay="video-giovanni" hidden>Escuchar de nuevo</button>
-      <a class="btn btn-ghost" id="descubrir-giovanni" href="#lineas" hidden>Descubrir qué hacemos ↓</a>
+      <a class="btn btn-ghost" id="descubrir-giovanni" href="#lineas" hidden>Descubrir ↓</a>
     </div>
   </div>
 </section>
