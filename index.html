@@ -15,7 +15,9 @@
 <style>
 :root{--obsidian:#0F0B0A;--ivory:#F1EBE2;--champagne:#C7A186;--pad:24px}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+.screen,.lineas,.metodo{scroll-snap-align:start;scroll-snap-stop:normal}
+.lineas,.metodo{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 body{font-family:"Manrope",system-ui,sans-serif;background:var(--obsidian);color:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
@@ -115,6 +117,51 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 #rama .cta a{display:inline-flex;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
   border:1px solid rgba(199,161,134,.8);border-radius:999px;padding:16px 28px;color:var(--ivory)}
 
+/* Piezas audiovisuales de cada rama */
+#rama .media{padding:34px var(--pad) 0;max-width:760px;margin:0 auto}
+#rama .media-t{font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--champagne);margin-bottom:16px}
+#rama .media video{display:block;width:min(100%,380px);aspect-ratio:9/16;max-height:62svh;object-fit:cover;border-radius:20px;border:1px solid rgba(199,161,134,.4);background:#000;margin:0 auto}
+#rama .media .pie{margin-top:12px;text-align:center;font-size:13px;color:rgba(241,235,226,.66)}
+.galeria{display:flex;gap:14px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+.galeria::-webkit-scrollbar{display:none}
+.galeria figure{flex:0 0 min(72vw,300px);scroll-snap-align:start}
+.galeria img,.galeria video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:1px solid rgba(199,161,134,.35);display:block}
+.galeria figcaption{margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,235,226,.72);text-align:center}
+.galeria.ancha figure{flex-basis:min(84vw,420px)}
+.galeria.ancha img{aspect-ratio:4/3}
+/* Casting Ítaca Models: foto, nombre en Bodoni y tres rasgos */
+.galeria.casting figure{flex-basis:min(64vw,260px)}
+.galeria.casting img{object-position:center 18%}
+.galeria.casting figcaption{margin-top:14px;text-transform:none;letter-spacing:normal}
+.galeria.casting .modelo-nombre{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:25px;line-height:1.1;color:var(--ivory)}
+.galeria.casting .modelo-rasgos{display:block;margin-top:6px;font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--champagne)}
+.galeria.casting .modelo-btn{display:block;width:100%;text-align:center;color:inherit}
+.galeria.casting .modelo-btn:active img{transform:scale(.985)}
+.galeria.casting img{transition:transform .25s ease}
+
+/* Ficha de modelo sobre la vista de rama */
+#ficha{position:absolute;inset:0;z-index:5;background:var(--obsidian);color:var(--ivory);
+  transform:translateY(100%);transition:transform .45s cubic-bezier(.32,.72,.24,1);visibility:hidden;
+  display:flex;flex-direction:column}
+#ficha.abierta{transform:none;visibility:visible}
+#ficha .barra{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:calc(16px + env(safe-area-inset-top)) var(--pad) 8px}
+#volver-casting{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--obsidian);background:var(--ivory);border-radius:999px;padding:15px 26px}
+#volver-casting:active{transform:scale(.97)}
+#ficha .marca{font-family:"Bodoni Moda",serif;letter-spacing:.34em;font-size:15px;white-space:nowrap}
+#ficha .ficha-cuerpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px var(--pad) calc(44px + env(safe-area-inset-bottom))}
+#ficha .ficha-wrap{max-width:560px;margin:0 auto}
+#ficha img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;
+  border-radius:22px;border:1px solid rgba(199,161,134,.4)}
+#ficha h3{margin-top:28px;font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(40px,11vw,58px);line-height:1.05}
+#ficha .ficha-rasgos{margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne)}
+#ficha .ficha-desc{margin-top:22px;font-size:16.5px;line-height:1.75;color:rgba(241,235,226,.86)}
+#ficha .ficha-cta{margin-top:34px}
+#ficha .ficha-cta a{display:inline-flex;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid rgba(199,161,134,.8);border-radius:999px;padding:16px 28px;color:var(--ivory)}
+#rama .media>img{width:100%;border-radius:20px;border:1px solid rgba(199,161,134,.35);display:block}
+
 /* Método */
 .metodo{background:var(--obsidian);color:var(--ivory);padding:96px var(--pad) 88px}
 .metodo .kicker{color:var(--champagne)}
@@ -139,8 +186,19 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 .ramon strong{color:var(--ivory);font-weight:600}
 footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,235,226,.5)}
 
+@media (max-width:430px){:root{--pad:20px}
+header{padding:14px var(--pad);gap:10px}.logo{font-size:16px;letter-spacing:.28em}.wa-top{font-size:11px;padding:8px 13px}
+.eyebrow{letter-spacing:.26em;font-size:10.5px}
+h1,h2.frases{font-size:clamp(34px,10vw,44px)}
+.screen .content{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#sonido{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));padding:12px 17px}
+.btn{padding:14px 20px;font-size:12px}
+.lineas,.metodo{padding-top:84px;padding-bottom:64px}
+#rama h2{font-size:clamp(32px,9vw,44px)}
+.tarjeta{flex-basis:min(82vw,340px)}
+}
 @media (min-width:900px){:root{--pad:56px}.screen .content{padding-bottom:120px}.linea .frase{font-size:16px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="con-intro">
@@ -258,10 +316,27 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
       <p class="frase-rama" id="rama-frase"></p>
       <p class="descripcion" id="rama-descripcion"></p>
     </div>
+    <div class="media" id="rama-media"></div>
     <p class="servicios-t">Servicios</p>
     <div class="carrusel" id="carrusel" aria-label="Servicios de esta rama"></div>
     <div class="puntos" id="puntos" aria-hidden="true"></div>
     <div class="cta"><a href="https://wa.me/34749085913" target="_blank" rel="noopener">Hablar con Ítaca →</a></div>
+  </div>
+  <!-- Ficha de modelo: se abre al tocar un retrato del casting -->
+  <div id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nombre" hidden>
+    <div class="barra">
+      <button id="volver-casting" type="button">← Volver</button>
+      <span class="marca">ÍTACA MODELS</span>
+    </div>
+    <div class="ficha-cuerpo">
+      <div class="ficha-wrap">
+        <img id="ficha-foto" src="" alt="">
+        <h3 id="ficha-nombre"></h3>
+        <p class="ficha-rasgos" id="ficha-rasgos"></p>
+        <p class="ficha-desc" id="ficha-desc"></p>
+        <p class="ficha-cta"><a id="ficha-wa" href="https://wa.me/34749085913" target="_blank" rel="noopener">Hablar con Ítaca →</a></p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -431,6 +506,7 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
       nombre: "Ítaca <span>IA Solutions</span>",
       frase: "Automatiza tareas y gana tiempo.",
       descripcion: "Simplificamos procesos mediante automatización e inteligencia artificial aplicada a tu negocio. Menos tareas manuales y procesos más ágiles: analizamos tu situación y proponemos un trabajo con objetivos concretos, presupuesto definido y entregables verificables.",
+      media:'<p class="media-t">La marca</p><img src="assets/ia-triptico.jpg" alt="Giovanni, Claudia y ambos en el lobby de Ítaca" loading="lazy"><p class="pie">Giovanni y Claudia, la presencia de Ítaca.</p>',
       servicios: [
         ["Automatización de procesos", "Automatizamos tareas, documentos, avisos y flujos de trabajo. El sistema recibe solicitudes desde formularios o correo, clasifica y prepara la información, y entrega el resultado validado cuando procede. Menos gestión manual, más tiempo para tu negocio."],
         ["Asistentes y agentes de IA", "Asistentes para consultas, atención y acceso a información, hechos a medida de tu proceso. Responden con tus datos y tus reglas, y derivan a una persona cuando hace falta."],
@@ -443,6 +519,7 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
       nombre: "Ítaca <span>Data</span>",
       frase: "Datos fiables. Decisiones con confianza.",
       descripcion: "Entregamos archivos limpios y validados para reducir el tiempo que dedicas a corregir datos. No entregamos una caja negra: sabrás qué se ha corregido, por qué, bajo qué criterio y qué sigue pendiente de tu decisión.",
+      media:'<p class="media-t">Vídeo · Ítaca Data</p><video src="assets/itaca-data-video.mp4" poster="assets/itaca-data-poster.jpg" controls playsinline preload="metadata" aria-label="Vídeo de presentación de Ítaca Data"></video><p class="pie">Datos listos para trabajar, en 95 segundos.</p>',
       servicios: [
         ["Auditoría y limpieza", "Detectamos errores, duplicados y campos incompletos en tus clientes, referencias y registros. No inventamos valores ni eliminamos registros dudosos: se marcan para tu revisión."],
         ["Normalización e integración", "Unificamos formatos y cruzamos archivos para detectar incoherencias entre listados, expedientes y contactos, dejando un único dato fiable donde antes había tres versiones."],
@@ -455,7 +532,18 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
       kicker: "Talento virtual y producción audiovisual",
       nombre: "Ítaca <span>Models</span>",
       frase: "Contenido que refuerza tu marca.",
-      descripcion: "Virtual Talent for Brands. Creamos imágenes, vídeos y talento virtual con la identidad de tu marca. Claudia y Giovanni son el talento virtual de Ítaca Models: presencia editorial mediterránea, lista para tus campañas sin montar una sesión cada vez.",
+      descripcion: "Virtual Talent for Brands. Creamos imágenes, vídeos y talento virtual con la identidad de tu marca. Ocho modelos con presencia editorial mediterránea, listos para tus campañas sin montar una sesión cada vez.",
+      media:'<p class="media-t">El casting · Ocho modelos</p><div class="galeria casting">'
+      +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"0\" aria-haspopup=\"dialog\"><img src="assets/modelo-claudia.jpg" alt="Claudia, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Claudia</span><span class="modelo-rasgos">Natural · Auténtica · Versátil</span></figcaption></button></figure>'
+      +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"1\" aria-haspopup=\"dialog\"><img src="assets/modelo-mei.jpg" alt="Mei, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Mei</span><span class="modelo-rasgos">Elegante · Moderna · Cosmopolita</span></figcaption></button></figure>'
+      +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"2\" aria-haspopup=\"dialog\"><img src="assets/modelo-nia.jpg" alt="Nia, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Nia</span><span class="modelo-rasgos">Carismática · Natural · Poderosa</span></figcaption></button></figure>'
+      +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"3\" aria-haspopup=\"dialog\"><img src="assets/modelo-elena.jpg" alt="Elena, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Elena</span><span class="modelo-rasgos">Fresca · Sofisticada · Cercana</span></figcaption></button></figure>'
+      +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"4\" aria-haspopup=\"dialog\"><img src="assets/modelo-giovanni.jpg" alt="Giovanni, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Giovanni</span><span class="modelo-rasgos">Sólido · Cercano · Auténtico</span></figcaption></button></figure>'
+      +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"5\" aria-haspopup=\"dialog\"><img src="assets/modelo-david.jpg" alt="David, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">David</span><span class="modelo-rasgos">Atractivo · Versátil · Urbano</span></figcaption></button></figure>'
+      +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"6\" aria-haspopup=\"dialog\"><img src="assets/modelo-rafael.jpg" alt="Rafael, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Rafael</span><span class="modelo-rasgos">Natural · Elegante · Contemporáneo</span></figcaption></button></figure>'
+      +'<figure><button type=\"button\" class=\"modelo-btn\" data-modelo=\"7\" aria-haspopup=\"dialog\"><img src="assets/modelo-mateo.jpg" alt="Mateo, modelo virtual de Ítaca Models" loading="lazy"><figcaption><span class="modelo-nombre">Mateo</span><span class="modelo-rasgos">Espontáneo · Aventurero · Solar</span></figcaption></button></figure>'
+      +'<figure><video src="assets/models-editorial.mp4" poster="assets/models-claudia-editorial.jpg" controls muted playsinline preload="metadata" aria-label="Pieza editorial de Claudia"></video><figcaption><span class="modelo-nombre">Editorial</span><span class="modelo-rasgos">Pieza en vídeo · Claudia</span></figcaption></figure>'
+      +'</div><p class="pie">Toca un modelo para ver su ficha.</p>',
       servicios: [
         ["Modelos y personajes digitales", "Modelos digitales para tus productos, anuncios y campañas, con una identidad visual constante en cada pieza. Claudia y Giovanni ya hablan por Ítaca; pueden hablar por tu marca."],
         ["Campañas y contenido de marca", "Imágenes y vídeos para publicidad, moda, redes y comunicación, en los formatos que necesite cada canal: vertical para redes, horizontal para web y presentaciones."],
@@ -467,6 +555,11 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
       nombre: "Ítaca <span>360Tour</span>",
       frase: "Acerca tus espacios a tus clientes.",
       descripcion: "Visitas 360° para inmobiliarias, alojamientos, bodegas, destinos turísticos y otros espacios. Tus clientes exploran el lugar antes de desplazarse, y tú recibes un enlace listo para compartir e integrar en tu web.",
+      media:'<p class="media-t">Ejemplo · Vélez-Málaga</p><div class="galeria ancha">'
+      +'<figure><img src="assets/tour-fortaleza.jpg" alt="Fortaleza de Vélez-Málaga" loading="lazy"><figcaption>La Fortaleza</figcaption></figure>'
+      +'<figure><img src="assets/tour-torre-del-mar.jpg" alt="Torre del Mar" loading="lazy"><figcaption>Torre del Mar</figcaption></figure>'
+      +'<figure><img src="assets/tour-iglesia.jpg" alt="Santa María de Vélez-Málaga" loading="lazy"><figcaption>Santa María</figcaption></figure>'
+      +'</div><p class="pie">Puntos de interés de nuestra oficina de turismo virtual.</p>',
       servicios: [
         ["Visitas virtuales interactivas", "Tus clientes recorren el espacio antes de visitarlo, a su ritmo y desde cualquier dispositivo. Ideal para inmuebles, alojamientos y salas de eventos."],
         ["Experiencias turísticas digitales", "Rutas, audioguías y oficinas virtuales para descubrir destinos: información disponible también cuando la oficina física está cerrada."],
@@ -513,6 +606,56 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
     });
   }, { passive: true });
 
+  /* ===== Casting Ítaca Models: ficha de cada modelo ===== */
+  var MODELOS = [
+    { nombre: "Claudia", rasgos: "Natural · Auténtica · Versátil", foto: "assets/modelo-claudia.jpg",
+      desc: "Claudia, 35 años, de Málaga, es la presencia que abre Ítaca: cercana sin perder elegancia, con esa naturalidad que hace creíble cualquier mensaje. Transmite confianza y criterio, la sensación de que detrás de la marca hay una persona de verdad. Encaja como embajadora recurrente y en campañas de lifestyle, hoteles, belleza e inmobiliaria premium que buscan cercanía con acabado editorial." },
+    { nombre: "Mei", rasgos: "Elegante · Moderna · Cosmopolita", foto: "assets/modelo-mei.jpg",
+      desc: "Mei aporta una elegancia serena y precisa, con una mirada internacional que eleva cualquier pieza. Transmite modernidad y detalle: todo en ella parece pensado, nada sobra. Es la elección natural para moda, cosmética, tecnología y marcas premium que quieren proyectar una imagen urbana y contemporánea." },
+    { nombre: "Nia", rasgos: "Carismática · Natural · Poderosa", foto: "assets/modelo-nia.jpg",
+      desc: "Nia entra en cuadro y la pieza gana energía: carisma, seguridad y una naturalidad que no necesita artificios. Transmite fuerza y alegría a la vez, una confianza que se contagia. Funciona especialmente en belleza, moda y campañas de marcas con carácter que quieren ser recordadas, no solo vistas." },
+    { nombre: "Elena", rasgos: "Fresca · Sofisticada · Cercana", foto: "assets/modelo-elena.jpg",
+      desc: "Elena tiene la luz mediterránea en la mirada: frescura con sofisticación, sin distancia. Transmite bienestar y buen gusto, esa calma de las cosas bien hechas. Encaja en lifestyle, turismo, hogar y alimentación premium, y en marcas que quieren elegancia amable para un público amplio." },
+    { nombre: "Giovanni", rasgos: "Sólido · Cercano · Auténtico", foto: "assets/modelo-giovanni.jpg",
+      desc: "Giovanni, italo-español, entre los 35 y los 40, viste el traje sin rigidez: solidez con trato cercano. Transmite seguridad y palabra dada, la presencia de quien responde por lo que promete. Es ideal para inmobiliaria de lujo, hoteles, moda masculina y servicios que venden confianza, también como embajador de marca." },
+    { nombre: "David", rasgos: "Atractivo · Versátil · Urbano", foto: "assets/modelo-david.jpg",
+      desc: "David es presencia contemporánea en estado puro: atractivo, actitud y un punto urbano que conecta al instante. Transmite energía y estilo propio, sin esfuerzo aparente. Encaja en streetwear, deporte, tecnología y marcas jóvenes que buscan una imagen actual y con personalidad." },
+    { nombre: "Rafael", rasgos: "Natural · Elegante · Contemporáneo", foto: "assets/modelo-rafael.jpg",
+      desc: "Rafael combina naturalidad y elegancia con una calma creativa muy contemporánea. Transmite sensibilidad y buen criterio, una masculinidad tranquila que no necesita imponerse. Funciona en moda masculina, cosmética, diseño y marcas culturales que cuidan la estética tanto como el mensaje." },
+    { nombre: "Mateo", rasgos: "Espontáneo · Aventurero · Solar", foto: "assets/modelo-mateo.jpg",
+      desc: "Mateo es el modelo del aire libre: espontáneo, solar y con esa sonrisa franca que invita a seguirle. Transmite libertad y ganas de vivir, energía de verano todo el año. Encaja en turismo activo, lifestyle, alimentación y marcas que quieren asociarse a experiencias y buen tiempo." }
+  ];
+  var ficha = document.getElementById("ficha");
+  var fichaAbierta = false;
+  function abrirFicha(i) {
+    var m = MODELOS[i];
+    if (!m) { return; }
+    var foto = document.getElementById("ficha-foto");
+    foto.src = m.foto;
+    foto.alt = m.nombre + ", modelo virtual de Ítaca Models";
+    document.getElementById("ficha-nombre").textContent = m.nombre;
+    document.getElementById("ficha-rasgos").textContent = m.rasgos;
+    document.getElementById("ficha-desc").textContent = m.desc;
+    document.getElementById("ficha-wa").textContent = "Quiero a " + m.nombre + " en mi marca →";
+    ficha.querySelector(".ficha-cuerpo").scrollTop = 0;
+    ficha.hidden = false;
+    void ficha.offsetHeight;
+    ficha.classList.add("abierta");
+    fichaAbierta = true;
+    document.getElementById("volver-casting").focus({ preventScroll: true });
+  }
+  function cerrarFicha() {
+    if (!fichaAbierta) { return; }
+    fichaAbierta = false;
+    ficha.classList.remove("abierta");
+    window.setTimeout(function () { if (!fichaAbierta) { ficha.hidden = true; } }, reducido ? 0 : 470);
+  }
+  document.getElementById("rama-media").addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-modelo]") : null;
+    if (btn) { abrirFicha(parseInt(btn.getAttribute("data-modelo"), 10)); }
+  });
+  document.getElementById("volver-casting").addEventListener("click", cerrarFicha);
+
   function abrirRama(clave, desdeHistorial) {
     var r = RAMAS[clave];
     if (!r) { return; }
@@ -521,6 +664,7 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
     document.getElementById("rama-nombre").innerHTML = r.nombre;
     document.getElementById("rama-frase").textContent = r.frase;
     document.getElementById("rama-descripcion").textContent = r.descripcion;
+    document.getElementById("rama-media").innerHTML = r.media || "";
     carrusel.innerHTML = "";
     puntos.innerHTML = "";
     r.servicios.forEach(function (s, i) {
@@ -559,8 +703,10 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
 
   function cerrarRama(desdeHistorial) {
     if (!ramaAbierta) { return; }
+    cerrarFicha();
     ramaAbierta = null;
     carruselActivo = false;
+    document.querySelectorAll("#rama-media video").forEach(function (v) { v.pause(); });
     vista.classList.remove("abierta");
     document.body.classList.remove("con-rama");
     window.setTimeout(function () { if (!ramaAbierta) { vista.hidden = true; } }, reducido ? 0 : 520);
@@ -584,7 +730,9 @@ footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + e
     if (ramaAbierta) { cerrarRama(true); }
   });
   window.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && ramaAbierta) { cerrarRama(false); }
+    if (e.key !== "Escape") { return; }
+    if (fichaAbierta) { cerrarFicha(); }
+    else if (ramaAbierta) { cerrarRama(false); }
   });
 })();
 </script>
