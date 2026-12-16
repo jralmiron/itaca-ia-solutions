@@ -237,6 +237,17 @@ h1 em,h2.frases em{font-style:italic;color:var(--champagne)}
 .contacto a:active{transform:scale(.97)}
 .contacto .principal{background:var(--ivory);color:var(--obsidian)}
 .contacto .secundario{border:1px solid rgba(241,235,226,.6);color:var(--ivory)}
+/* Formulario de contacto */
+.formulario{display:flex;flex-direction:column;gap:14px;margin-top:38px;width:min(420px,100%);text-align:left}
+.formulario label{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,235,226,.82)}
+.formulario input,.formulario textarea{width:100%;padding:15px 18px;border:1px solid rgba(241,235,226,.45);border-radius:18px;background:rgba(15,11,10,.55);color:var(--ivory);font-family:inherit;font-size:16px;font-weight:400;line-height:1.45;letter-spacing:normal;text-transform:none;outline:none}
+.formulario textarea{resize:vertical;min-height:112px}
+.formulario input::placeholder,.formulario textarea::placeholder{color:rgba(241,235,226,.45)}
+.formulario input:focus,.formulario textarea:focus{border-color:var(--champagne);background:rgba(15,11,10,.72)}
+.formulario button{margin-top:4px;padding:17px 24px;border:0;border-radius:999px;background:var(--ivory);color:var(--obsidian);font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .25s ease}
+.formulario button:active{transform:scale(.97)}
+.formulario .nota{font-size:12.5px;line-height:1.55;text-align:center;color:rgba(241,235,226,.68)}
+.formulario + .ramon{margin-top:34px}
 .ramon{margin-top:46px;font-size:13.5px;line-height:1.7;color:rgba(241,235,226,.75);max-width:38ch}
 .ramon strong{color:var(--ivory);font-weight:600}
 footer{position:relative;z-index:2;width:100%;padding:0 var(--pad) calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,235,226,.5)}
@@ -337,6 +348,13 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
       <a class="secundario" href="mailto:itaca@jralmiron.com">itaca@jralmiron.com</a>
       <a class="secundario" href="https://instagram.com/itaca_ia" target="_blank" rel="noopener">Instagram · @itaca_ia</a>
     </nav>
+    <form class="formulario" id="form-contacto" action="mailto:itaca@jralmiron.com" method="post" enctype="text/plain">
+      <label>Nombre<input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" placeholder="tu@correo.com" required></label>
+      <label>Mensaje<textarea name="mensaje" rows="4" placeholder="Cuéntanos qué necesitas…" required></textarea></label>
+      <button type="submit">Enviar mensaje</button>
+      <p class="nota" id="form-estado" aria-live="polite">Al enviar se abrirá tu correo con el mensaje listo para itaca@jralmiron.com.</p>
+    </form>
     <p class="ramon"><strong>Ramón Almirón</strong>, responsable técnico.<br>
     Máster en IA y Big Data · Rincón de la Victoria, Málaga.</p>
   </div>
@@ -990,6 +1008,19 @@ h1,h2.frases{font-size:clamp(30px,9vw,40px)}
   new MutationObserver(function(){ document.querySelectorAll(".galeria,.carrusel").forEach(flechas); })
     .observe(document.body,{childList:true,subtree:true});
   document.querySelectorAll(".galeria,.carrusel").forEach(flechas);
+</script>
+<script>
+document.getElementById("form-contacto").addEventListener("submit", function (evento) {
+  evento.preventDefault();
+  var datos = new FormData(evento.target);
+  var nombre = String(datos.get("nombre") || "").trim();
+  var email = String(datos.get("email") || "").trim();
+  var mensaje = String(datos.get("mensaje") || "").trim();
+  var asunto = "Contacto web Ítaca — " + nombre;
+  var cuerpo = "Nombre: " + nombre + "\nEmail: " + email + "\n\n" + mensaje;
+  document.getElementById("form-estado").textContent = "Se ha abierto tu correo con el mensaje listo para enviar a itaca@jralmiron.com.";
+  window.location.href = "mailto:itaca@jralmiron.com?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+});
 </script>
 </body>
 </html>
